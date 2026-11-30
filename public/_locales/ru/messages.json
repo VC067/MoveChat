@@ -1,0 +1,544 @@
+{
+  "extName": {
+    "message": "MoveChat — перенос и экспорт чатов",
+    "description": "Extension name shown in the Chrome Web Store and browser."
+  },
+  "extDescription": {
+    "message": "Сохраняйте чаты с ИИ в один клик, продолжайте их на другой платформе и скачивайте в Markdown, PDF, JSON или ZIP.",
+    "description": "Extension description shown in the browser extension manager and manifest."
+  },
+  "app_loading": {
+    "message": "Загрузка..."
+  },
+  "common_cancel": {
+    "message": "Отмена"
+  },
+  "common_delete": {
+    "message": "Удалить"
+  },
+  "common_zip": {
+    "message": "ZIP"
+  },
+  "common_select_all": {
+    "message": "Выбрать все"
+  },
+  "common_deselect_all": {
+    "message": "Снять выбор"
+  },
+  "common_copied": {
+    "message": "Скопировано!"
+  },
+  "common_no_matches": {
+    "message": "Нет совпадений по запросу «{query}»"
+  },
+  "bulk_selected_one": {
+    "message": "Выбрано: {count}"
+  },
+  "bulk_selected_few": {
+    "message": "Выбрано: {count}"
+  },
+  "bulk_selected_many": {
+    "message": "Выбрано: {count}"
+  },
+  "bulk_selected_other": {
+    "message": "Выбрано: {count}"
+  },
+  "confirm_delete_selected_one": {
+    "message": "Удалить {count} выбранный диалог?"
+  },
+  "confirm_delete_selected_few": {
+    "message": "Удалить {count} выбранных диалога?"
+  },
+  "confirm_delete_selected_many": {
+    "message": "Удалить {count} выбранных диалогов?"
+  },
+  "confirm_delete_selected_other": {
+    "message": "Удалить {count} выбранных диалогов?"
+  },
+  "count_messages_one": {
+    "message": "{count} сообщение"
+  },
+  "count_messages_few": {
+    "message": "{count} сообщения"
+  },
+  "count_messages_many": {
+    "message": "{count} сообщений"
+  },
+  "count_messages_other": {
+    "message": "{count} сообщений"
+  },
+  "count_images_one": {
+    "message": "{count} изображение"
+  },
+  "count_images_few": {
+    "message": "{count} изображения"
+  },
+  "count_images_many": {
+    "message": "{count} изображений"
+  },
+  "count_images_other": {
+    "message": "{count} изображений"
+  },
+  "count_files_one": {
+    "message": "{count} файл"
+  },
+  "count_files_few": {
+    "message": "{count} файла"
+  },
+  "count_files_many": {
+    "message": "{count} файлов"
+  },
+  "count_files_other": {
+    "message": "{count} файлов"
+  },
+  "count_chats_one": {
+    "message": "{count} чат"
+  },
+  "count_chats_few": {
+    "message": "{count} чата"
+  },
+  "count_chats_many": {
+    "message": "{count} чатов"
+  },
+  "count_chats_other": {
+    "message": "{count} чатов"
+  },
+  "count_conversations_one": {
+    "message": "{count} диалог"
+  },
+  "count_conversations_few": {
+    "message": "{count} диалога"
+  },
+  "count_conversations_many": {
+    "message": "{count} диалогов"
+  },
+  "count_conversations_other": {
+    "message": "{count} диалогов"
+  },
+  "missing_images_warning_one": {
+    "message": "{count} изображение не удалось сохранить."
+  },
+  "missing_images_warning_few": {
+    "message": "{count} изображения не удалось сохранить."
+  },
+  "missing_images_warning_many": {
+    "message": "{count} изображений не удалось сохранить."
+  },
+  "missing_images_warning_other": {
+    "message": "{count} изображений не удалось сохранить."
+  },
+  "header_back": {
+    "message": "Назад"
+  },
+  "header_star_tooltip": {
+    "message": "Поставить звезду MoveChat на GitHub"
+  },
+  "header_star_github": {
+    "message": "Звезда GitHub"
+  },
+  "header_settings": {
+    "message": "Настройки"
+  },
+  "header_close": {
+    "message": "Закрыть"
+  },
+  "library_platform_session": {
+    "message": "Чат {platform}"
+  },
+  "library_capture_description": {
+    "message": "Сохраните этот диалог для экспорта, переноса или продолжения."
+  },
+  "library_saving": {
+    "message": "Сохранение..."
+  },
+  "library_save_conversation": {
+    "message": "Сохранить диалог"
+  },
+  "library_open_supported_platform": {
+    "message": "Откройте Claude, ChatGPT, Gemini, DeepSeek или Perplexity, чтобы сохранить активный диалог."
+  },
+  "library_just_captured": {
+    "message": "Только что сохранено"
+  },
+  "library_search_placeholder": {
+    "message": "Поиск по чатам..."
+  },
+  "library_providers": {
+    "message": "Платформы"
+  },
+  "library_recent": {
+    "message": "Недавние"
+  },
+  "library_view_all": {
+    "message": "Показать все"
+  },
+  "library_empty_title": {
+    "message": "Сохранённых чатов пока нет"
+  },
+  "library_empty_subtitle": {
+    "message": "Сохраняйте диалоги, чтобы собрать свою библиотеку."
+  },
+  "library_footer_local_key": {
+    "message": "Ваш API-ключ хранится локально"
+  },
+  "provider_search_placeholder": {
+    "message": "Поиск по чатам {platform}..."
+  },
+  "provider_empty": {
+    "message": "Сохранённых чатов {platform} пока нет."
+  },
+  "all_sessions_title": {
+    "message": "Все диалоги"
+  },
+  "all_sessions_search_placeholder": {
+    "message": "Поиск по диалогам..."
+  },
+  "all_sessions_date": {
+    "message": "Дата"
+  },
+  "date_filter_all": {
+    "message": "За всё время"
+  },
+  "date_filter_today": {
+    "message": "Сегодня"
+  },
+  "date_filter_week": {
+    "message": "За неделю"
+  },
+  "date_filter_month": {
+    "message": "За месяц"
+  },
+  "date_filter_year": {
+    "message": "За год"
+  },
+  "all_sessions_no_matches": {
+    "message": "Нет диалогов, соответствующих фильтрам."
+  },
+  "detail_edit_title_tooltip": {
+    "message": "Изменить название"
+  },
+  "detail_edit": {
+    "message": "Изменить"
+  },
+  "detail_captured_page": {
+    "message": "Исходная страница: {url}"
+  },
+  "detail_older_capture_no_source": {
+    "message": "Сохранено ранее — адрес страницы не записан."
+  },
+  "detail_resuming_chat": {
+    "message": "Продолжение чата..."
+  },
+  "detail_resume_in_new_chat": {
+    "message": "Продолжить в новом чате"
+  },
+  "detail_ai_summary_title": {
+    "message": "Создать ИИ-сводку"
+  },
+  "detail_ai_summary_desc": {
+    "message": "Сформируйте готовую сводку для передачи следующему ИИ-агенту или в новый чат."
+  },
+  "detail_generating": {
+    "message": "Создание..."
+  },
+  "detail_generate_summary": {
+    "message": "Создать сводку"
+  },
+  "detail_copy_summary": {
+    "message": "Копировать сводку"
+  },
+  "detail_export": {
+    "message": "Экспорт"
+  },
+  "detail_export_md": {
+    "message": "Markdown (.md)"
+  },
+  "detail_export_pdf": {
+    "message": "Документ PDF"
+  },
+  "detail_export_json": {
+    "message": "JSON (.json)"
+  },
+  "detail_export_zip": {
+    "message": "Полный ZIP (.zip)"
+  },
+  "detail_copied_history": {
+    "message": "История скопирована!"
+  },
+  "detail_copy_history": {
+    "message": "Копировать историю чата"
+  },
+  "detail_delete_session": {
+    "message": "Удалить этот чат"
+  },
+  "delete_confirm_title": {
+    "message": "Удалить этот чат?"
+  },
+  "delete_confirm_desc": {
+    "message": "Это действие нельзя отменить."
+  },
+  "delete_confirm_button": {
+    "message": "Удалить чат"
+  },
+  "settings_general": {
+    "message": "Основные"
+  },
+  "settings_language": {
+    "message": "Язык"
+  },
+  "settings_language_auto": {
+    "message": "Автоматически"
+  },
+  "settings_theme": {
+    "message": "Тема"
+  },
+  "settings_theme_light": {
+    "message": "Светлая"
+  },
+  "settings_theme_dark": {
+    "message": "Тёмная"
+  },
+  "settings_theme_system": {
+    "message": "Системная"
+  },
+  "settings_auto_send": {
+    "message": "Автоотправка после переноса"
+  },
+  "settings_auto_send_desc": {
+    "message": "Автоматически отправлять после импорта."
+  },
+  "settings_auto_send_aria": {
+    "message": "Переключить автоотправку"
+  },
+  "settings_ai_summary": {
+    "message": "ИИ-сводка"
+  },
+  "settings_ai_summary_desc": {
+    "message": "Настройте ИИ-провайдера для создания сводок ваших диалогов."
+  },
+  "settings_provider": {
+    "message": "Провайдер"
+  },
+  "settings_api_key": {
+    "message": "API-ключ"
+  },
+  "settings_api_key_placeholder": {
+    "message": "Вставьте ключ сюда..."
+  },
+  "settings_api_key_toggle_aria": {
+    "message": "Показать или скрыть API-ключ"
+  },
+  "settings_model_name": {
+    "message": "Название модели"
+  },
+  "settings_summary_template": {
+    "message": "Шаблон промпта для сводки"
+  },
+  "settings_summary_template_desc": {
+    "message": "Этот промпт отправляется ИИ вместе с диалогом для создания сводки."
+  },
+  "settings_handoff_templates": {
+    "message": "Шаблоны переноса"
+  },
+  "settings_md_prompt": {
+    "message": "Промпт для экспорта в Markdown"
+  },
+  "settings_pdf_prompt": {
+    "message": "Промпт для экспорта в PDF"
+  },
+  "settings_saved": {
+    "message": "Сохранено!"
+  },
+  "settings_save": {
+    "message": "Сохранить настройки"
+  },
+  "settings_factory_reset": {
+    "message": "Полный сброс"
+  },
+  "settings_factory_reset_confirm": {
+    "message": "Вы уверены, что хотите выполнить полный сброс? Все сохранённые чаты, API-ключи и настройки будут удалены."
+  },
+  "error_no_api_key": {
+    "message": "API-ключ не задан. Укажите его в настройках."
+  },
+  "error_openai_failed": {
+    "message": "Ошибка запроса к OpenAI API"
+  },
+  "error_anthropic_failed": {
+    "message": "Ошибка запроса к Anthropic API"
+  },
+  "error_gemini_failed": {
+    "message": "Ошибка запроса к Gemini API"
+  },
+  "error_unknown_provider": {
+    "message": "Неизвестный провайдер"
+  },
+  "error_open_destination_tab": {
+    "message": "Не удалось открыть целевую вкладку."
+  },
+  "error_resume_failed": {
+    "message": "Не удалось продолжить этот диалог."
+  },
+  "error_summary_failed": {
+    "message": "Не удалось создать сводку."
+  },
+  "error_disconnected": {
+    "message": "Соединение с MoveChat прервано. Откройте окно расширения заново и повторите попытку."
+  },
+  "error_no_active_tab": {
+    "message": "Активная вкладка браузера не найдена."
+  },
+  "error_reopen_popup": {
+    "message": "Откройте окно MoveChat заново и повторите попытку."
+  },
+  "error_capture_failed": {
+    "message": "Не удалось сохранить чат."
+  },
+  "error_storage_full": {
+    "message": "Браузер не смог сохранить диалог, так как локальное хранилище переполнено."
+  },
+  "error_unsupported_page": {
+    "message": "Страница не поддерживается. MoveChat сохраняет диалоги из Claude, ChatGPT, Gemini, Perplexity и DeepSeek."
+  },
+  "error_unsupported_platform": {
+    "message": "Неподдерживаемая платформа"
+  },
+  "error_capture_timeout": {
+    "message": "Превышено время ожидания сохранения: процесс остановился. Обновите страницу и повторите попытку."
+  },
+  "error_invalid_payload": {
+    "message": "Получены некорректные данные чата."
+  },
+  "error_tab_unavailable": {
+    "message": "Целевая вкладка больше недоступна. Ничего не сохранено — повторите попытку на вкладке с диалогом."
+  },
+  "error_tab_navigated": {
+    "message": "Во время сохранения на целевой вкладке открылась другая страница. Ничего не сохранено — повторите попытку на вкладке с диалогом."
+  },
+  "error_tab_verify_failed": {
+    "message": "Не удалось проверить целевую вкладку. Ничего не сохранено. Обновите страницу диалога и повторите попытку."
+  },
+  "error_transfer_incomplete": {
+    "message": "Данные диалога переданы не полностью. Попробуйте сохранить ещё раз."
+  },
+  "error_outdated_content_script": {
+    "message": "Скрипт MoveChat на странице устарел. Обновите страницу и повторите попытку."
+  },
+  "error_wrong_page_source": {
+    "message": "Полученный диалог относится к другой странице, а не к целевой вкладке. Ничего не сохранено."
+  },
+  "error_unreachable_page": {
+    "message": "Нет доступа к странице. Обновите вкладку и повторите попытку."
+  },
+  "error_unable_to_capture": {
+    "message": "Не удалось сохранить. Убедитесь, что открыта поддерживаемая ИИ-платформа и страница полностью загружена."
+  },
+  "error_capture_refresh_detail": {
+    "message": "Не удалось сохранить. Обновите эту страницу, чтобы сохранить чат. ({detail})"
+  },
+  "error_refresh_script_failed": {
+    "message": "Не удалось обновить скрипт сохранения. Обновите вкладку диалога и повторите попытку."
+  },
+  "error_connect_failed": {
+    "message": "Не удалось подключиться к странице. Обновите вкладку и повторите попытку."
+  },
+  "error_page_changed_during_capture": {
+    "message": "Страница изменилась во время сохранения. Ничего не сохранено. Дождитесь полной загрузки нужного диалога и повторите попытку."
+  },
+  "error_chatgpt_identify_failed": {
+    "message": "Не удаётся надёжно определить активный диалог ChatGPT. Закройте всплывающие окна, обновите чат и повторите попытку."
+  },
+  "error_chatgpt_duplicate_turns": {
+    "message": "ChatGPT отобразил повторяющиеся реплики. Обновите чат и повторите попытку."
+  },
+  "error_chatgpt_replaced_message": {
+    "message": "ChatGPT заменил сообщение во время сохранения. Ничего не сохранено. Повторите попытку после завершения ответа."
+  },
+  "error_chatgpt_message_not_loaded": {
+    "message": "ChatGPT не загрузил сообщение {current} из {total}. Ничего не сохранено. Не закрывайте вкладку чата и повторите попытку."
+  },
+  "error_chatgpt_changed_message": {
+    "message": "ChatGPT изменил сообщение во время сохранения. Ничего не сохранено. Не закрывайте вкладку чата и повторите попытку."
+  },
+  "error_chatgpt_message_not_displayed": {
+    "message": "ChatGPT не отобразил сообщение {current} из {total}. Ничего не сохранено."
+  },
+  "error_chatgpt_changed_conversation": {
+    "message": "ChatGPT переключил диалог во время сохранения. Ничего не сохранено. Обновите чат и повторите попытку."
+  },
+  "error_chatgpt_changed_conversations": {
+    "message": "ChatGPT переключился между диалогами во время сохранения. Ничего не сохранено. Дождитесь загрузки чата и повторите попытку."
+  },
+  "error_chatgpt_no_messages": {
+    "message": "Сообщения не найдены. Вы открыли чат?"
+  },
+  "error_chatgpt_content_changed": {
+    "message": "ChatGPT изменил или заменил содержимое диалога во время сохранения. Ничего не сохранено. Дождитесь завершения ответа и повторите попытку."
+  },
+  "error_claude_no_messages": {
+    "message": "Сообщения не найдены. Откройте чат Claude и повторите попытку."
+  },
+  "error_gemini_no_messages": {
+    "message": "Сообщения не найдены. Вы находитесь в активном диалоге Gemini?"
+  },
+  "error_perplexity_no_messages": {
+    "message": "Сообщения не найдены. Вы открыли диалог Perplexity?"
+  },
+  "error_deepseek_no_container": {
+    "message": "Не удалось найти контейнер диалога DeepSeek. Вы находитесь в чате?"
+  },
+  "error_deepseek_no_messages": {
+    "message": "Сообщения не найдены. Вы находитесь в активном диалоге DeepSeek?"
+  },
+  "progress_starting_capture": {
+    "message": "Запуск сохранения..."
+  },
+  "progress_saving_library": {
+    "message": "Сохранение в библиотеку…"
+  },
+  "progress_loading_chatgpt_history": {
+    "message": "Загрузка истории ChatGPT…"
+  },
+  "progress_checking_attachments": {
+    "message": "Проверка вложений…"
+  },
+  "progress_loading_message_of": {
+    "message": "Загрузка сообщения {current} из {total}..."
+  },
+  "progress_finding_messages": {
+    "message": "Поиск сообщений..."
+  },
+  "progress_finding_platform_messages": {
+    "message": "Поиск сообщений {platform}..."
+  },
+  "progress_loading_images": {
+    "message": "Загрузка изображений..."
+  },
+  "progress_processing_message": {
+    "message": "Обработка сообщения {current}/{total}..."
+  },
+  "progress_processing_turn": {
+    "message": "Обработка реплики {current}/{total}..."
+  },
+  "progress_finding_scroll_container": {
+    "message": "Поиск области прокрутки..."
+  },
+  "progress_scrolling_to_top": {
+    "message": "Прокрутка в начало..."
+  },
+  "progress_scrolling_conversation": {
+    "message": "Прокрутка диалога..."
+  },
+  "progress_found_messages_one": {
+    "message": "Пока найдено {count} сообщение..."
+  },
+  "progress_found_messages_few": {
+    "message": "Пока найдено {count} сообщения..."
+  },
+  "progress_found_messages_many": {
+    "message": "Пока найдено {count} сообщений..."
+  },
+  "progress_found_messages_other": {
+    "message": "Пока найдено {count} сообщений..."
+  }
+}

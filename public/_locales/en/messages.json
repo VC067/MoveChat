@@ -1,0 +1,490 @@
+{
+  "extName": {
+    "message": "MoveChat: Save, Export & Transfer AI Chats",
+    "description": "Extension name shown in the Chrome Web Store and browser."
+  },
+  "extDescription": {
+    "message": "Save AI chats in one click, pick up on another platform, and export to Markdown, PDF, JSON, or ZIP.",
+    "description": "Extension description shown in the browser extension manager and manifest."
+  },
+  "app_loading": {
+    "message": "Loading..."
+  },
+  "common_cancel": {
+    "message": "Cancel"
+  },
+  "common_delete": {
+    "message": "Delete"
+  },
+  "common_zip": {
+    "message": "ZIP"
+  },
+  "common_select_all": {
+    "message": "Select all"
+  },
+  "common_deselect_all": {
+    "message": "Deselect all"
+  },
+  "common_copied": {
+    "message": "Copied!"
+  },
+  "common_no_matches": {
+    "message": "No matches for \"{query}\""
+  },
+  "bulk_selected_one": {
+    "message": "{count} Selected"
+  },
+  "bulk_selected_other": {
+    "message": "{count} Selected"
+  },
+  "confirm_delete_selected_one": {
+    "message": "Delete {count} selected conversation?"
+  },
+  "confirm_delete_selected_other": {
+    "message": "Delete {count} selected conversations?"
+  },
+  "count_messages_one": {
+    "message": "{count} message"
+  },
+  "count_messages_other": {
+    "message": "{count} messages"
+  },
+  "count_images_one": {
+    "message": "{count} image"
+  },
+  "count_images_other": {
+    "message": "{count} images"
+  },
+  "count_files_one": {
+    "message": "{count} file"
+  },
+  "count_files_other": {
+    "message": "{count} files"
+  },
+  "count_chats_one": {
+    "message": "{count} chat"
+  },
+  "count_chats_other": {
+    "message": "{count} chats"
+  },
+  "count_conversations_one": {
+    "message": "{count} conversation"
+  },
+  "count_conversations_other": {
+    "message": "{count} conversations"
+  },
+  "missing_images_warning_one": {
+    "message": "{count} image couldn’t be saved."
+  },
+  "missing_images_warning_other": {
+    "message": "{count} images couldn’t be saved."
+  },
+  "header_back": {
+    "message": "Go back"
+  },
+  "header_star_tooltip": {
+    "message": "Star MoveChat on GitHub"
+  },
+  "header_star_github": {
+    "message": "Star on GitHub"
+  },
+  "header_settings": {
+    "message": "Settings"
+  },
+  "header_close": {
+    "message": "Close"
+  },
+  "library_platform_session": {
+    "message": "{platform} Session"
+  },
+  "library_capture_description": {
+    "message": "Save this conversation for export, transfer, or continuation."
+  },
+  "library_saving": {
+    "message": "Saving..."
+  },
+  "library_save_conversation": {
+    "message": "Save Conversation"
+  },
+  "library_open_supported_platform": {
+    "message": "Open Claude, ChatGPT, Gemini, DeepSeek, or Perplexity to capture an active conversation."
+  },
+  "library_just_captured": {
+    "message": "Just Captured"
+  },
+  "library_search_placeholder": {
+    "message": "Search your chats..."
+  },
+  "library_providers": {
+    "message": "Providers"
+  },
+  "library_recent": {
+    "message": "Recent"
+  },
+  "library_view_all": {
+    "message": "View all"
+  },
+  "library_empty_title": {
+    "message": "No saved sessions yet"
+  },
+  "library_empty_subtitle": {
+    "message": "Capture conversations to start building your library."
+  },
+  "library_footer_local_key": {
+    "message": "Your API key is stored locally"
+  },
+  "provider_search_placeholder": {
+    "message": "Search {platform} chats..."
+  },
+  "provider_empty": {
+    "message": "No {platform} conversations saved yet."
+  },
+  "all_sessions_title": {
+    "message": "All Conversations"
+  },
+  "all_sessions_search_placeholder": {
+    "message": "Search conversations..."
+  },
+  "all_sessions_date": {
+    "message": "Date"
+  },
+  "date_filter_all": {
+    "message": "All time"
+  },
+  "date_filter_today": {
+    "message": "Today"
+  },
+  "date_filter_week": {
+    "message": "This week"
+  },
+  "date_filter_month": {
+    "message": "This month"
+  },
+  "date_filter_year": {
+    "message": "This year"
+  },
+  "all_sessions_no_matches": {
+    "message": "No conversations match your filters."
+  },
+  "detail_edit_title_tooltip": {
+    "message": "Edit Title"
+  },
+  "detail_edit": {
+    "message": "Edit"
+  },
+  "detail_captured_page": {
+    "message": "Captured page: {url}"
+  },
+  "detail_older_capture_no_source": {
+    "message": "Older capture — source page was not recorded."
+  },
+  "detail_resuming_chat": {
+    "message": "Resuming chat..."
+  },
+  "detail_resume_in_new_chat": {
+    "message": "Resume in new chat"
+  },
+  "detail_ai_summary_title": {
+    "message": "Generate AI Summary"
+  },
+  "detail_ai_summary_desc": {
+    "message": "Create a handoff-ready summary for the next AI agent or chat."
+  },
+  "detail_generating": {
+    "message": "Generating..."
+  },
+  "detail_generate_summary": {
+    "message": "Generate summary"
+  },
+  "detail_copy_summary": {
+    "message": "Copy summary"
+  },
+  "detail_export": {
+    "message": "Export"
+  },
+  "detail_export_md": {
+    "message": "Markdown (.md)"
+  },
+  "detail_export_pdf": {
+    "message": "PDF Document"
+  },
+  "detail_export_json": {
+    "message": "JSON (.json)"
+  },
+  "detail_export_zip": {
+    "message": "Full ZIP (.zip)"
+  },
+  "detail_copied_history": {
+    "message": "Copied chat history!"
+  },
+  "detail_copy_history": {
+    "message": "Copy chat history"
+  },
+  "detail_delete_session": {
+    "message": "Delete this session"
+  },
+  "delete_confirm_title": {
+    "message": "Delete this session?"
+  },
+  "delete_confirm_desc": {
+    "message": "This action cannot be undone."
+  },
+  "delete_confirm_button": {
+    "message": "Delete Session"
+  },
+  "settings_general": {
+    "message": "General"
+  },
+  "settings_language": {
+    "message": "Language"
+  },
+  "settings_language_auto": {
+    "message": "Automatic"
+  },
+  "settings_theme": {
+    "message": "Theme"
+  },
+  "settings_theme_light": {
+    "message": "Light"
+  },
+  "settings_theme_dark": {
+    "message": "Dark"
+  },
+  "settings_theme_system": {
+    "message": "System"
+  },
+  "settings_auto_send": {
+    "message": "Auto-send after resume"
+  },
+  "settings_auto_send_desc": {
+    "message": "Automatically press send after importing."
+  },
+  "settings_auto_send_aria": {
+    "message": "Toggle auto-send"
+  },
+  "settings_ai_summary": {
+    "message": "AI Summary"
+  },
+  "settings_ai_summary_desc": {
+    "message": "Configure the AI provider used to generate handoff-ready summaries of your conversations."
+  },
+  "settings_provider": {
+    "message": "Provider"
+  },
+  "settings_api_key": {
+    "message": "API Key"
+  },
+  "settings_api_key_placeholder": {
+    "message": "Paste key here..."
+  },
+  "settings_api_key_toggle_aria": {
+    "message": "Toggle API key visibility"
+  },
+  "settings_model_name": {
+    "message": "Model Name"
+  },
+  "settings_summary_template": {
+    "message": "Summary Prompt Template"
+  },
+  "settings_summary_template_desc": {
+    "message": "This prompt is sent to the AI along with the conversation to generate the summary."
+  },
+  "settings_handoff_templates": {
+    "message": "Handoff Templates"
+  },
+  "settings_md_prompt": {
+    "message": "Markdown Export Prompt"
+  },
+  "settings_pdf_prompt": {
+    "message": "PDF Export Prompt"
+  },
+  "settings_saved": {
+    "message": "Saved!"
+  },
+  "settings_save": {
+    "message": "Save Settings"
+  },
+  "settings_factory_reset": {
+    "message": "Factory Reset"
+  },
+  "settings_factory_reset_confirm": {
+    "message": "Are you sure you want to perform a factory reset? This will delete all saved chats, API keys, and settings."
+  },
+  "error_no_api_key": {
+    "message": "No API key set. Configure in Settings."
+  },
+  "error_openai_failed": {
+    "message": "OpenAI API request failed"
+  },
+  "error_anthropic_failed": {
+    "message": "Anthropic API request failed"
+  },
+  "error_gemini_failed": {
+    "message": "Gemini API request failed"
+  },
+  "error_unknown_provider": {
+    "message": "Unknown provider"
+  },
+  "error_open_destination_tab": {
+    "message": "Unable to open the destination tab."
+  },
+  "error_resume_failed": {
+    "message": "Unable to resume this conversation."
+  },
+  "error_summary_failed": {
+    "message": "Failed to generate summary."
+  },
+  "error_disconnected": {
+    "message": "MoveChat was disconnected. Reopen the popup and try again."
+  },
+  "error_no_active_tab": {
+    "message": "No active browser tab found."
+  },
+  "error_reopen_popup": {
+    "message": "Reopen the MoveChat popup and try again."
+  },
+  "error_capture_failed": {
+    "message": "Capture failed."
+  },
+  "error_storage_full": {
+    "message": "Your browser could not save this conversation because its local storage is full."
+  },
+  "error_unsupported_page": {
+    "message": "Unsupported page. MoveChat captures conversations on Claude, ChatGPT, Gemini, Perplexity, and DeepSeek."
+  },
+  "error_unsupported_platform": {
+    "message": "Unsupported platform"
+  },
+  "error_capture_timeout": {
+    "message": "Capture timed out after it stopped making progress. Please refresh the page and try again."
+  },
+  "error_invalid_payload": {
+    "message": "Capture returned an invalid session payload."
+  },
+  "error_tab_unavailable": {
+    "message": "Target tab is no longer available. Nothing was saved — retry from the conversation tab."
+  },
+  "error_tab_navigated": {
+    "message": "Target tab navigated away during capture. Nothing was saved — retry from the conversation tab."
+  },
+  "error_tab_verify_failed": {
+    "message": "Unable to verify the target tab. Nothing was saved. Please refresh the conversation and try again."
+  },
+  "error_transfer_incomplete": {
+    "message": "The conversation transfer was incomplete. Please try saving it again."
+  },
+  "error_outdated_content_script": {
+    "message": "Outdated MoveChat content script. Please refresh the page and try again."
+  },
+  "error_wrong_page_source": {
+    "message": "Captured conversation came from a different page than the target tab. Nothing was saved."
+  },
+  "error_unreachable_page": {
+    "message": "Unable to reach the page. Please refresh the tab and try again."
+  },
+  "error_unable_to_capture": {
+    "message": "Unable to capture. Make sure you are on a supported AI platform and the page is fully loaded."
+  },
+  "error_capture_refresh_detail": {
+    "message": "Unable to capture. Please refresh this page to capture the chat. ({detail})"
+  },
+  "error_refresh_script_failed": {
+    "message": "Unable to refresh the capture script. Please refresh the conversation tab and try again."
+  },
+  "error_connect_failed": {
+    "message": "Unable to connect to the page. Please refresh the tab and try again."
+  },
+  "error_page_changed_during_capture": {
+    "message": "The page changed during capture. Nothing was saved. Wait for the intended conversation to finish loading, then capture again."
+  },
+  "error_chatgpt_identify_failed": {
+    "message": "Cannot identify the active ChatGPT conversation safely. Close overlays, refresh the chat, and try again."
+  },
+  "error_chatgpt_duplicate_turns": {
+    "message": "ChatGPT displayed duplicate turns. Refresh the chat and try again."
+  },
+  "error_chatgpt_replaced_message": {
+    "message": "ChatGPT replaced a message during capture. Nothing was saved. Try again after the reply finishes."
+  },
+  "error_chatgpt_message_not_loaded": {
+    "message": "ChatGPT did not load message {current} of {total}. Nothing was saved. Keep the chat tab open and try again."
+  },
+  "error_chatgpt_changed_message": {
+    "message": "ChatGPT changed a message during capture. Nothing was saved. Keep the chat tab open and try again."
+  },
+  "error_chatgpt_message_not_displayed": {
+    "message": "ChatGPT did not display message {current} of {total}. Nothing was saved."
+  },
+  "error_chatgpt_changed_conversation": {
+    "message": "ChatGPT changed the conversation during capture. Nothing was saved. Refresh the chat and try again."
+  },
+  "error_chatgpt_changed_conversations": {
+    "message": "ChatGPT changed conversations during capture. Nothing was saved. Wait for the chat to load, then capture again."
+  },
+  "error_chatgpt_no_messages": {
+    "message": "No messages found. Are you in a chat session?"
+  },
+  "error_chatgpt_content_changed": {
+    "message": "ChatGPT changed or replaced the conversation content during capture. Nothing was saved. Wait for the reply to finish, then capture again."
+  },
+  "error_claude_no_messages": {
+    "message": "No messages found. Open a Claude chat and try again."
+  },
+  "error_gemini_no_messages": {
+    "message": "No messages found. Are you inside an active Gemini conversation?"
+  },
+  "error_perplexity_no_messages": {
+    "message": "No messages found. Are you in a Perplexity thread?"
+  },
+  "error_deepseek_no_container": {
+    "message": "Could not find the DeepSeek conversation container. Are you in a chat?"
+  },
+  "error_deepseek_no_messages": {
+    "message": "No messages found. Are you inside an active DeepSeek conversation?"
+  },
+  "progress_starting_capture": {
+    "message": "Starting capture..."
+  },
+  "progress_saving_library": {
+    "message": "Saving conversation to your library…"
+  },
+  "progress_loading_chatgpt_history": {
+    "message": "Loading the full ChatGPT conversation…"
+  },
+  "progress_checking_attachments": {
+    "message": "Checking attachments…"
+  },
+  "progress_loading_message_of": {
+    "message": "Loading message {current} of {total}..."
+  },
+  "progress_finding_messages": {
+    "message": "Finding messages..."
+  },
+  "progress_finding_platform_messages": {
+    "message": "Finding {platform} messages..."
+  },
+  "progress_loading_images": {
+    "message": "Loading images..."
+  },
+  "progress_processing_message": {
+    "message": "Processing message {current}/{total}..."
+  },
+  "progress_processing_turn": {
+    "message": "Processing turn {current}/{total}..."
+  },
+  "progress_finding_scroll_container": {
+    "message": "Finding scroll container..."
+  },
+  "progress_scrolling_to_top": {
+    "message": "Scrolling to top..."
+  },
+  "progress_scrolling_conversation": {
+    "message": "Scrolling through conversation..."
+  },
+  "progress_found_messages_one": {
+    "message": "Found {count} message so far..."
+  },
+  "progress_found_messages_other": {
+    "message": "Found {count} messages so far..."
+  }
+}

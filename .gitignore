@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-firefox-test/
 release-artifacts/
+store-assets/
 .movechat-firefox-test-build
 
 # Historical root ZIPs (superseded by release-artifacts/; see RELEASING.md)

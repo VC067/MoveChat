@@ -10,6 +10,7 @@ import { AllSessionsView } from './popup/components/AllSessionsView';
 import type { Session } from './shared/types';
 import { Loader2 } from 'lucide-react';
 import { useCapture } from './popup/hooks/useCapture';
+import { useI18n } from './i18n/useI18n';
 
 type View = 'home' | 'provider' | 'detail' | 'settings' | 'all';
 
@@ -24,6 +25,7 @@ const App: React.FC = () => {
     updateSettings,
   } = useStorage();
 
+  const { t } = useI18n();
   const [view, setView] = useState<View>('home');
   const [selectedSession, setSelectedSession] = useState<Session | null>(null);
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
@@ -99,7 +101,7 @@ const App: React.FC = () => {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-6 bg-background text-foreground h-full">
         <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
-        <span className="text-xs font-medium mt-2 text-muted-foreground">Loading...</span>
+        <span className="text-xs font-medium mt-2 text-muted-foreground">{t('app_loading')}</span>
       </div>
     );
   }

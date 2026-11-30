@@ -1,0 +1,462 @@
+{
+  "extName": {
+    "message": "MoveChat：保存、迁移与导出 AI 对话",
+    "description": "Extension name shown in the Chrome Web Store and browser."
+  },
+  "extDescription": {
+    "message": "一键保存 AI 对话，换个平台也能接着聊。支持 Markdown、PDF、JSON 和 ZIP 导出，对话保存在本机。"
+  },
+  "app_loading": {
+    "message": "加载中..."
+  },
+  "common_cancel": {
+    "message": "取消"
+  },
+  "common_delete": {
+    "message": "删除"
+  },
+  "common_zip": {
+    "message": "ZIP"
+  },
+  "common_select_all": {
+    "message": "全选"
+  },
+  "common_deselect_all": {
+    "message": "取消全选"
+  },
+  "common_copied": {
+    "message": "已复制！"
+  },
+  "common_no_matches": {
+    "message": "未找到与“{query}”匹配的结果"
+  },
+  "bulk_selected_other": {
+    "message": "已选 {count} 项"
+  },
+  "confirm_delete_selected_other": {
+    "message": "确定删除选中的 {count} 个对话吗？"
+  },
+  "count_messages_other": {
+    "message": "{count} 条消息"
+  },
+  "count_images_other": {
+    "message": "{count} 张图片"
+  },
+  "count_files_other": {
+    "message": "{count} 个文件"
+  },
+  "count_chats_other": {
+    "message": "{count} 个对话"
+  },
+  "count_conversations_other": {
+    "message": "{count} 个对话"
+  },
+  "missing_images_warning_other": {
+    "message": "有 {count} 张图片未能保存。"
+  },
+  "header_back": {
+    "message": "返回"
+  },
+  "header_star_tooltip": {
+    "message": "在 GitHub 上为 MoveChat 加星"
+  },
+  "header_star_github": {
+    "message": "GitHub 加星"
+  },
+  "header_settings": {
+    "message": "设置"
+  },
+  "header_close": {
+    "message": "关闭"
+  },
+  "library_platform_session": {
+    "message": "{platform} 对话"
+  },
+  "library_capture_description": {
+    "message": "保存此对话，以便导出、迁移或继续。"
+  },
+  "library_saving": {
+    "message": "正在保存..."
+  },
+  "library_save_conversation": {
+    "message": "保存对话"
+  },
+  "library_open_supported_platform": {
+    "message": "打开 Claude、ChatGPT、Gemini、DeepSeek 或 Perplexity 即可捕获当前对话。"
+  },
+  "library_just_captured": {
+    "message": "刚刚捕获"
+  },
+  "library_search_placeholder": {
+    "message": "搜索对话..."
+  },
+  "library_providers": {
+    "message": "AI 平台"
+  },
+  "library_recent": {
+    "message": "最近对话"
+  },
+  "library_view_all": {
+    "message": "查看全部"
+  },
+  "library_empty_title": {
+    "message": "暂无保存的对话"
+  },
+  "library_empty_subtitle": {
+    "message": "捕获对话，开始构建你的对话库。"
+  },
+  "library_footer_local_key": {
+    "message": "你的 API 密钥仅保存在本地"
+  },
+  "provider_search_placeholder": {
+    "message": "搜索 {platform} 对话..."
+  },
+  "provider_empty": {
+    "message": "暂无已保存的 {platform} 对话。"
+  },
+  "all_sessions_title": {
+    "message": "全部对话"
+  },
+  "all_sessions_search_placeholder": {
+    "message": "搜索对话..."
+  },
+  "all_sessions_date": {
+    "message": "日期"
+  },
+  "date_filter_all": {
+    "message": "全部时间"
+  },
+  "date_filter_today": {
+    "message": "今天"
+  },
+  "date_filter_week": {
+    "message": "本周"
+  },
+  "date_filter_month": {
+    "message": "本月"
+  },
+  "date_filter_year": {
+    "message": "今年"
+  },
+  "all_sessions_no_matches": {
+    "message": "没有符合筛选条件的对话。"
+  },
+  "detail_edit_title_tooltip": {
+    "message": "编辑标题"
+  },
+  "detail_edit": {
+    "message": "编辑"
+  },
+  "detail_captured_page": {
+    "message": "捕获页面：{url}"
+  },
+  "detail_older_capture_no_source": {
+    "message": "早期捕获的对话，未记录来源页面。"
+  },
+  "detail_resuming_chat": {
+    "message": "正在继续对话..."
+  },
+  "detail_resume_in_new_chat": {
+    "message": "在新对话中继续"
+  },
+  "detail_ai_summary_title": {
+    "message": "生成 AI 摘要"
+  },
+  "detail_ai_summary_desc": {
+    "message": "生成便于迁移交接的摘要，供下一个 AI 助手或新对话使用。"
+  },
+  "detail_generating": {
+    "message": "正在生成..."
+  },
+  "detail_generate_summary": {
+    "message": "生成摘要"
+  },
+  "detail_copy_summary": {
+    "message": "复制摘要"
+  },
+  "detail_export": {
+    "message": "导出"
+  },
+  "detail_export_md": {
+    "message": "Markdown (.md)"
+  },
+  "detail_export_pdf": {
+    "message": "PDF 文档"
+  },
+  "detail_export_json": {
+    "message": "JSON (.json)"
+  },
+  "detail_export_zip": {
+    "message": "完整 ZIP (.zip)"
+  },
+  "detail_copied_history": {
+    "message": "已复制对话记录！"
+  },
+  "detail_copy_history": {
+    "message": "复制对话记录"
+  },
+  "detail_delete_session": {
+    "message": "删除此对话"
+  },
+  "delete_confirm_title": {
+    "message": "确定删除此对话吗？"
+  },
+  "delete_confirm_desc": {
+    "message": "此操作无法撤销。"
+  },
+  "delete_confirm_button": {
+    "message": "删除对话"
+  },
+  "settings_general": {
+    "message": "通用"
+  },
+  "settings_language": {
+    "message": "语言"
+  },
+  "settings_language_auto": {
+    "message": "自动"
+  },
+  "settings_theme": {
+    "message": "主题"
+  },
+  "settings_theme_light": {
+    "message": "浅色"
+  },
+  "settings_theme_dark": {
+    "message": "深色"
+  },
+  "settings_theme_system": {
+    "message": "跟随系统"
+  },
+  "settings_auto_send": {
+    "message": "继续后自动发送"
+  },
+  "settings_auto_send_desc": {
+    "message": "导入对话后自动点击发送。"
+  },
+  "settings_auto_send_aria": {
+    "message": "切换自动发送"
+  },
+  "settings_ai_summary": {
+    "message": "AI 摘要"
+  },
+  "settings_ai_summary_desc": {
+    "message": "配置用于生成对话迁移摘要的 AI 服务商。"
+  },
+  "settings_provider": {
+    "message": "服务商"
+  },
+  "settings_api_key": {
+    "message": "API 密钥"
+  },
+  "settings_api_key_placeholder": {
+    "message": "在此粘贴密钥..."
+  },
+  "settings_api_key_toggle_aria": {
+    "message": "切换 API 密钥可见性"
+  },
+  "settings_model_name": {
+    "message": "模型名称"
+  },
+  "settings_summary_template": {
+    "message": "摘要提示词模板"
+  },
+  "settings_summary_template_desc": {
+    "message": "生成摘要时，此提示词将随对话内容一并发送给 AI。"
+  },
+  "settings_handoff_templates": {
+    "message": "迁移提示词模板"
+  },
+  "settings_md_prompt": {
+    "message": "Markdown 导出提示词"
+  },
+  "settings_pdf_prompt": {
+    "message": "PDF 导出提示词"
+  },
+  "settings_saved": {
+    "message": "已保存！"
+  },
+  "settings_save": {
+    "message": "保存设置"
+  },
+  "settings_factory_reset": {
+    "message": "恢复出厂设置"
+  },
+  "settings_factory_reset_confirm": {
+    "message": "确定要恢复出厂设置吗？此操作将删除所有已保存的对话、API 密钥和设置。"
+  },
+  "error_no_api_key": {
+    "message": "尚未设置 API 密钥，请在“设置”中配置。"
+  },
+  "error_openai_failed": {
+    "message": "OpenAI API 请求失败"
+  },
+  "error_anthropic_failed": {
+    "message": "Anthropic API 请求失败"
+  },
+  "error_gemini_failed": {
+    "message": "Gemini API 请求失败"
+  },
+  "error_unknown_provider": {
+    "message": "未知服务商"
+  },
+  "error_open_destination_tab": {
+    "message": "无法打开目标标签页。"
+  },
+  "error_resume_failed": {
+    "message": "无法继续此对话。"
+  },
+  "error_summary_failed": {
+    "message": "生成摘要失败。"
+  },
+  "error_disconnected": {
+    "message": "MoveChat 连接已断开，请重新打开弹窗后重试。"
+  },
+  "error_no_active_tab": {
+    "message": "未找到当前活动的浏览器标签页。"
+  },
+  "error_reopen_popup": {
+    "message": "请重新打开 MoveChat 弹窗后重试。"
+  },
+  "error_capture_failed": {
+    "message": "捕获失败。"
+  },
+  "error_storage_full": {
+    "message": "浏览器本地存储空间已满，无法保存此对话。"
+  },
+  "error_unsupported_page": {
+    "message": "不支持当前页面。MoveChat 支持在 Claude、ChatGPT、Gemini、Perplexity 和 DeepSeek 上捕获对话。"
+  },
+  "error_unsupported_platform": {
+    "message": "不支持的平台"
+  },
+  "error_capture_timeout": {
+    "message": "捕获长时间无进展，已超时。请刷新页面后重试。"
+  },
+  "error_invalid_payload": {
+    "message": "捕获返回了无效的对话数据。"
+  },
+  "error_tab_unavailable": {
+    "message": "目标标签页已不可用，未保存任何内容。请在原对话标签页重试。"
+  },
+  "error_tab_navigated": {
+    "message": "捕获期间目标标签页已跳转至其他页面，未保存任何内容。请在原对话标签页重试。"
+  },
+  "error_tab_verify_failed": {
+    "message": "无法验证目标标签页，未保存任何内容。请刷新对话页面后重试。"
+  },
+  "error_transfer_incomplete": {
+    "message": "对话传输未完成，请重新尝试保存。"
+  },
+  "error_outdated_content_script": {
+    "message": "MoveChat 内容脚本版本过旧，请刷新页面后重试。"
+  },
+  "error_wrong_page_source": {
+    "message": "捕获的对话并非来自目标标签页，未保存任何内容。"
+  },
+  "error_unreachable_page": {
+    "message": "无法访问该页面，请刷新标签页后重试。"
+  },
+  "error_unable_to_capture": {
+    "message": "无法捕获。请确保当前位于支持的 AI 平台页面且页面已完全加载。"
+  },
+  "error_capture_refresh_detail": {
+    "message": "无法捕获，请刷新此页面后再尝试捕获对话。（{detail}）"
+  },
+  "error_refresh_script_failed": {
+    "message": "无法刷新捕获脚本，请刷新对话标签页后重试。"
+  },
+  "error_connect_failed": {
+    "message": "无法连接到页面，请刷新标签页后重试。"
+  },
+  "error_page_changed_during_capture": {
+    "message": "捕获期间页面内容发生变化，未保存任何内容。请等待目标对话完全加载后再试。"
+  },
+  "error_chatgpt_identify_failed": {
+    "message": "无法安全识别当前 ChatGPT 对话。请关闭页面弹窗、刷新对话后重试。"
+  },
+  "error_chatgpt_duplicate_turns": {
+    "message": "ChatGPT 页面中存在重复的对话轮次，请刷新对话后重试。"
+  },
+  "error_chatgpt_replaced_message": {
+    "message": "捕获期间 ChatGPT 替换了某条消息，未保存任何内容。请等待回复完成后重试。"
+  },
+  "error_chatgpt_message_not_loaded": {
+    "message": "ChatGPT 未能加载第 {current} 条消息（共 {total} 条），未保存任何内容。请保持对话标签页打开后重试。"
+  },
+  "error_chatgpt_changed_message": {
+    "message": "捕获期间 ChatGPT 更改了某条消息，未保存任何内容。请保持对话标签页打开后重试。"
+  },
+  "error_chatgpt_message_not_displayed": {
+    "message": "ChatGPT 未显示第 {current} 条消息（共 {total} 条），未保存任何内容。"
+  },
+  "error_chatgpt_changed_conversation": {
+    "message": "捕获期间 ChatGPT 切换了当前对话，未保存任何内容。请刷新对话后重试。"
+  },
+  "error_chatgpt_changed_conversations": {
+    "message": "捕获期间 ChatGPT 切换了对话，未保存任何内容。请等待对话加载完成后再试。"
+  },
+  "error_chatgpt_no_messages": {
+    "message": "未找到任何消息，请确认当前处于对话页面中。"
+  },
+  "error_chatgpt_content_changed": {
+    "message": "捕获期间 ChatGPT 更改或替换了对话内容，未保存任何内容。请等待回复完成后重试。"
+  },
+  "error_claude_no_messages": {
+    "message": "未找到任何消息，请打开一个 Claude 对话后重试。"
+  },
+  "error_gemini_no_messages": {
+    "message": "未找到任何消息，请确认当前处于有效的 Gemini 对话中。"
+  },
+  "error_perplexity_no_messages": {
+    "message": "未找到任何消息，请确认当前处于 Perplexity 对话中。"
+  },
+  "error_deepseek_no_container": {
+    "message": "未找到 DeepSeek 对话容器，请确认当前处于对话页面中。"
+  },
+  "error_deepseek_no_messages": {
+    "message": "未找到任何消息，请确认当前处于有效的 DeepSeek 对话中。"
+  },
+  "progress_starting_capture": {
+    "message": "正在开始捕获..."
+  },
+  "progress_saving_library": {
+    "message": "正在保存到对话库…"
+  },
+  "progress_loading_chatgpt_history": {
+    "message": "正在加载完整的 ChatGPT 对话…"
+  },
+  "progress_checking_attachments": {
+    "message": "正在检查附件…"
+  },
+  "progress_loading_message_of": {
+    "message": "正在加载消息 {current}/{total}..."
+  },
+  "progress_finding_messages": {
+    "message": "正在查找消息..."
+  },
+  "progress_finding_platform_messages": {
+    "message": "正在查找 {platform} 消息..."
+  },
+  "progress_loading_images": {
+    "message": "正在加载图片..."
+  },
+  "progress_processing_message": {
+    "message": "正在处理消息 {current}/{total}..."
+  },
+  "progress_processing_turn": {
+    "message": "正在处理对话轮次 {current}/{total}..."
+  },
+  "progress_finding_scroll_container": {
+    "message": "正在定位滚动容器..."
+  },
+  "progress_scrolling_to_top": {
+    "message": "正在滚动至顶部..."
+  },
+  "progress_scrolling_conversation": {
+    "message": "正在滚动浏览对话..."
+  },
+  "progress_found_messages_other": {
+    "message": "已找到 {count} 条消息..."
+  }
+}

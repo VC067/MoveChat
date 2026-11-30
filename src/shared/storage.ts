@@ -1,6 +1,7 @@
 import type { Session, Settings } from './types';
 
 export const DEFAULT_SETTINGS: Settings = {
+  language: 'auto',
   theme: 'light',
   autoSend: false,
   handoffTemplatePdf: "Continue from our previous conversation. The entire chat history is attached as `movechat-history.pdf` — every message, with uploaded files' contents inlined and the images embedded inline so you can read AND see everything. You have the complete prior context; please continue our conversation from where it left off.",

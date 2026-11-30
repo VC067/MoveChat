@@ -3,6 +3,7 @@
 // provenance reported by the content script against the target tab, and never
 // persists anything (the caller decides what to do with the session).
 import type { CaptureProgress, Session } from '../shared/types';
+import { t } from '../i18n';
 
 export type CapturedSession = Session & {
   sourceUrl: string;
@@ -80,13 +81,11 @@ export const captureTab = (
     const tabId = typeof (tab as { id?: number }).id === 'number' ? tab.id : null;
     const tabUrl = typeof tab.url === 'string' ? tab.url : '';
     if (!tabUrl || !supportedPlatform(tabUrl)) {
-      fail(
-        'Unsupported page. MoveChat captures conversations on Claude, ChatGPT, Gemini, Perplexity, and DeepSeek.'
-      );
+      fail(t('error_unsupported_page'));
       return;
     }
     if (typeof chrome === 'undefined' || !chrome.tabs || typeof tabId !== 'number') {
-      fail('No active browser tab found.');
+      fail(t('error_no_active_tab'));
       return;
     }
 
@@ -145,7 +144,7 @@ export const captureTab = (
     const resetIdleTimer = (): void => {
       if (timer !== null) clearTimeout(timer);
       timer = setTimeout(() => {
-        settle(new CaptureError('Capture timed out after it stopped making progress. Please refresh the page and try again.'));
+        settle(new CaptureError(t('error_capture_timeout')));
       }, idleTimeoutMs);
     };
 
@@ -155,18 +154,18 @@ export const captureTab = (
       if (!data || typeof data !== 'object' || typeof data.title !== 'string' || !Array.isArray(data.messages) ||
           data.platform !== HOST_PLATFORM[new URL(tabUrl).hostname] ||
           !data.messages.every(message => message && (message.role === 'user' || message.role === 'assistant') && typeof message.content === 'string')) {
-        settle(new CaptureError('Capture returned an invalid session payload.'));
+        settle(new CaptureError(t('error_invalid_payload')));
         return;
       }
       try { chrome.tabs.get(tabId as number, (updatedTab) => {
         const lastError = chrome.runtime.lastError;
         if (settled || attempt?.gen !== gen || attempt.detached) return;
         if (lastError) {
-          settle(new CaptureError('Target tab is no longer available. Nothing was saved — retry from the conversation tab.'));
+          settle(new CaptureError(t('error_tab_unavailable')));
           return;
         }
         if (!updatedTab || typeof updatedTab.url !== 'string' || !samePage(updatedTab.url, tabUrl)) {
-          settle(new CaptureError('Target tab navigated away during capture. Nothing was saved — retry from the conversation tab.'));
+          settle(new CaptureError(t('error_tab_navigated')));
           return;
         }
         const session: CapturedSession = {
@@ -177,7 +176,7 @@ export const captureTab = (
         if (isNonEmptyString(msg.sourceTitle)) session.sourceTitle = msg.sourceTitle;
         settle(null, session);
       }); } catch {
-        settle(new CaptureError('Unable to verify the target tab. Nothing was saved. Please refresh the conversation and try again.'));
+        settle(new CaptureError(t('error_tab_verify_failed')));
       }
     };
 
@@ -194,13 +193,13 @@ export const captureTab = (
         return;
       }
       if (msg.type === 'error') {
-        settle(new CaptureError(isNonEmptyString(msg.error) ? msg.error : 'Capture failed.'));
+        settle(new CaptureError(isNonEmptyString(msg.error) ? msg.error : t('error_capture_failed')));
         return;
       }
       if (msg.type === 'result-chunk' && attempt) {
         const parts = attempt.resultChunks ??= [];
         if (msg.index !== parts.length || !isNonEmptyString(msg.text)) {
-          settle(new CaptureError('The conversation transfer was incomplete. Please try saving it again.'));
+          settle(new CaptureError(t('error_transfer_incomplete')));
           return;
         }
         parts.push(msg.text);
@@ -212,7 +211,7 @@ export const captureTab = (
           if (result?.type !== 'result') throw new Error('Invalid result');
           msg = result;
         } catch {
-          settle(new CaptureError('The conversation transfer was incomplete. Please try saving it again.'));
+          settle(new CaptureError(t('error_transfer_incomplete')));
           return;
         }
       }
@@ -224,11 +223,11 @@ export const captureTab = (
           injectThenRetry();
           return;
         }
-        settle(new CaptureError('Outdated MoveChat content script. Please refresh the page and try again.'));
+        settle(new CaptureError(t('error_outdated_content_script')));
         return;
       }
       if (!samePage(msg.sourceUrl, tabUrl)) {
-        settle(new CaptureError('Captured conversation came from a different page than the target tab. Nothing was saved.'));
+        settle(new CaptureError(t('error_wrong_page_source')));
         return;
       }
       if (attempt) attempt.finalizing = true;
@@ -239,7 +238,7 @@ export const captureTab = (
     const injectThenRetry = (): void => {
       if (settled) return;
       if (injectsUsed >= MAX_INJECTS) {
-        settle(new CaptureError('Unable to reach the page. Please refresh the tab and try again.'));
+        settle(new CaptureError(t('error_unreachable_page')));
         return;
       }
       injectsUsed += 1;
@@ -253,7 +252,7 @@ export const captureTab = (
       if (!chrome.scripting || typeof tabId !== 'number') {
         settle(
           new CaptureError(
-            'Unable to capture. Make sure you are on a supported AI platform and the page is fully loaded.'
+            t('error_unable_to_capture')
           )
         );
         return;
@@ -266,7 +265,7 @@ export const captureTab = (
           if (lastError) {
             settle(
               new CaptureError(
-                `Unable to capture. Please refresh this page to capture the chat. (${lastError.message})`
+                t('error_capture_refresh_detail', { detail: lastError.message ?? '' })
               )
             );
             return;
@@ -278,7 +277,7 @@ export const captureTab = (
           startAttempt();
         }
       ); } catch {
-        settle(new CaptureError('Unable to refresh the capture script. Please refresh the conversation tab and try again.'));
+        settle(new CaptureError(t('error_refresh_script_failed')));
       }
     };
 
@@ -296,7 +295,7 @@ export const captureTab = (
         else
           settle(
             new CaptureError(
-              'Unable to connect to the page. Please refresh the tab and try again.'
+              t('error_connect_failed')
             )
           );
         return;
@@ -326,7 +325,7 @@ export const captureTab = (
         return;
       }
       settle(
-        new CaptureError('Unable to reach the page. Please refresh the tab and try again.')
+        new CaptureError(t('error_unreachable_page'))
       );
     };
 
@@ -339,18 +338,18 @@ export const captureCurrentTab = (
 ): Promise<CapturedSession> =>
   new Promise<CapturedSession>((resolve, reject) => {
     if (typeof chrome === 'undefined' || !chrome.tabs) {
-      reject(new CaptureError('No active browser tab found.'));
+      reject(new CaptureError(t('error_no_active_tab')));
       return;
     }
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs: chrome.tabs.Tab[]) => {
       const lastError = chrome.runtime.lastError;
       if (lastError) {
-        reject(new CaptureError(lastError.message || 'Failed to query tabs.'));
+        reject(new CaptureError(lastError.message || t('error_capture_failed')));
         return;
       }
       const activeTab = Array.isArray(tabs) ? tabs[0] : undefined;
       if (!activeTab || typeof activeTab.id !== 'number') {
-        reject(new CaptureError('No active browser tab found.'));
+        reject(new CaptureError(t('error_no_active_tab')));
         return;
       }
       captureTab(activeTab, onProgress, options).then(resolve, reject);

@@ -7,6 +7,7 @@ import type { CaptureProgress, Session } from '../../shared/types';
 import { generateMarkdown } from '../../shared/markdown';
 import JSZip from 'jszip';
 import PlatformLogo from './PlatformLogo';
+import { useI18n } from '../../i18n/useI18n';
 
 interface LibraryViewProps {
   sessions: Session[];
@@ -39,6 +40,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   onCapture,
   onViewAll,
 }) => {
+  const { t, tp, intlLocale } = useI18n();
   const [activeTabPlatform, setActiveTabPlatform] = useState<'claude' | 'chatgpt' | 'gemini' | 'perplexity' | 'deepseek' | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -76,7 +78,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   };
 
   const handleBulkDelete = () => {
-    if (confirm(`Delete ${selectedIds.length} selected conversations?`)) {
+    if (confirm(tp('confirm_delete_selected', selectedIds.length))) {
       onDeleteSessions(selectedIds);
       setSelectedIds([]);
     }
@@ -141,7 +143,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
   const formatDate = (dateStr: string) => {
     const d = new Date(dateStr);
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return d.toLocaleDateString(intlLocale, { month: 'short', day: 'numeric' });
   };
 
   const isSearching = searchQuery.length > 0;
@@ -157,17 +159,17 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <div className="flex items-center gap-2 mb-1">
                 <PlatformLogo platform={activeTabPlatform} className="w-4 h-4" />
                 <span className="text-sm font-medium text-foreground">
-                  {platformLabels[activeTabPlatform]} Session
+                  {t('library_platform_session', { platform: platformLabels[activeTabPlatform] })}
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mb-4">
-                Save this conversation for export, transfer, or continuation.
+                {t('library_capture_description')}
               </p>
               {captureProgress ? (
                 <div className="space-y-3">
                   <button disabled className="btn-primary opacity-70">
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    Saving...
+                    {t('library_saving')}
                   </button>
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
@@ -191,7 +193,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               ) : (
                 <button onClick={onCapture} className="btn-primary">
                   <Download className="w-4 h-4" />
-                  Save Conversation
+                  {t('library_save_conversation')}
                 </button>
               )}
               {captureError && (
@@ -204,7 +206,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           </div>
         ) : (
           <div className="p-4 rounded-2xl border border-dashed border-border text-center text-xs text-muted-foreground">
-            Open Claude, ChatGPT, Gemini, DeepSeek, or Perplexity to capture an active conversation.
+            {t('library_open_supported_platform')}
           </div>
         )}
 
@@ -212,7 +214,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         {lastCapturedSession && (
           <div className="space-y-2">
             <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-1">
-              Just Captured
+              {t('library_just_captured')}
             </h3>
             <button
               onClick={() => onSelectSession(lastCapturedSession)}
@@ -226,27 +228,27 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   <h4 className="text-sm font-semibold truncate text-foreground">
                     {lastCapturedSession.title}
                   </h4>
-                  <div className="flex items-center gap-2 mt-0.5">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                     <span className="text-xs text-muted-foreground">
                       {platformLabels[lastCapturedSession.platform] || lastCapturedSession.platform}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {lastCapturedSession.messages.length} messages
+                      {tp('count_messages', lastCapturedSession.messages.length)}
                     </span>
                     {lastCapturedSession.imageCount > 0 ? (
                       <span className="text-xs text-muted-foreground">
-                        {lastCapturedSession.imageCount} images
+                        {tp('count_images', lastCapturedSession.imageCount)}
                       </span>
                     ) : null}
                     {lastCapturedSession.fileCount > 0 ? (
                       <span className="text-xs text-muted-foreground">
-                        {lastCapturedSession.fileCount} files
+                        {tp('count_files', lastCapturedSession.fileCount)}
                       </span>
                     ) : null}
                   </div>
                   {!!lastCapturedSession.missingImageCount && (
                     <p className="mt-1 text-xs text-destructive">
-                      {lastCapturedSession.missingImageCount} {lastCapturedSession.missingImageCount === 1 ? 'image couldn’t' : 'images couldn’t'} be saved.
+                      {tp('missing_images_warning', lastCapturedSession.missingImageCount)}
                     </p>
                   )}
                 </div>
@@ -263,7 +265,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
-                placeholder="Search your chats..."
+                placeholder={t('library_search_placeholder')}
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 className="w-full text-sm pl-10 pr-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10 transition-all"
@@ -273,7 +275,8 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <button
                 onClick={toggleSelectAll}
                 className="px-3 border border-border rounded-xl bg-card text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer flex items-center"
-                title="Select All"
+                title={t('common_select_all')}
+                aria-label={t('common_select_all')}
               >
                 {selectedIds.length === sessions.length && sessions.length > 0 ? (
                   <CheckSquare className="w-4 h-4 text-foreground" />
@@ -323,7 +326,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
         {isSearching && filteredSessions.length === 0 && (
           <div className="text-center py-8 text-muted-foreground text-xs">
-            No matches for "{searchQuery}"
+            {t('common_no_matches', { query: searchQuery })}
           </div>
         )}
 
@@ -331,7 +334,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         {!isSearching && providersWithSessions.length > 0 && (
           <div className="space-y-2">
             <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-1">
-              Providers
+              {t('library_providers')}
             </h3>
             <div className="border border-border rounded-2xl bg-card overflow-hidden divide-y divide-border">
               {providersWithSessions.map(([platform, list]) => (
@@ -341,11 +344,11 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   className="provider-row"
                 >
                   <PlatformLogo platform={platform} className="w-5 h-5 flex-shrink-0" />
-                  <span className="text-sm font-medium text-foreground flex-1">
+                  <span className="text-sm font-medium text-foreground flex-1 min-w-0 truncate">
                     {platformLabels[platform]}
                   </span>
-                  <span className="text-xs text-muted-foreground">
-                    {list.length} {list.length === 1 ? 'chat' : 'chats'}
+                  <span className="text-xs text-muted-foreground whitespace-nowrap">
+                    {tp('count_chats', list.length)}
                   </span>
                   <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                 </div>
@@ -357,16 +360,16 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         {/* Recent Conversations */}
         {!isSearching && allRecentSessions.length > 0 && (
           <div className="space-y-2">
-            <div className="flex items-center justify-between px-1">
+            <div className="flex items-center justify-between gap-2 px-1">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                Recent
+                {t('library_recent')}
               </h3>
               {allRecentSessions.length > 3 && (
                 <button
                   onClick={onViewAll}
-                  className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  View all
+                  {t('library_view_all')}
                 </button>
               )}
             </div>
@@ -408,32 +411,32 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         {/* Empty State */}
         {sessions.length === 0 && (
           <div className="flex flex-col items-center justify-center py-12 text-center text-muted-foreground">
-            <span className="text-sm font-medium">No saved sessions yet</span>
-            <span className="text-xs mt-1">Capture conversations to start building your library.</span>
+            <span className="text-sm font-medium">{t('library_empty_title')}</span>
+            <span className="text-xs mt-1">{t('library_empty_subtitle')}</span>
           </div>
         )}
       </div>
 
       {/* Bulk Actions Bar */}
       {showBulkActions && (
-        <div className="px-4 py-3 bg-background/80 backdrop-blur-md border-t border-border flex items-center justify-between select-none">
-          <span className="text-sm font-medium text-foreground">
-            {selectedIds.length} Selected
+        <div className="px-4 py-3 bg-background/80 backdrop-blur-md border-t border-border flex items-center justify-between gap-2 select-none">
+          <span className="text-sm font-medium text-foreground min-w-0 truncate">
+            {tp('bulk_selected', selectedIds.length)}
           </span>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-shrink-0">
             <button
               onClick={handleBulkExport}
               className="flex items-center gap-1.5 py-2 px-4 border border-border hover:bg-secondary rounded-xl text-sm font-medium cursor-pointer transition-colors"
             >
               <Download className="w-4 h-4" />
-              ZIP
+              {t('common_zip')}
             </button>
             <button
               onClick={handleBulkDelete}
               className="flex items-center gap-1.5 py-2 px-4 bg-destructive text-destructive-foreground hover:opacity-90 rounded-xl text-sm font-medium cursor-pointer transition-opacity"
             >
               <Trash2 className="w-4 h-4" />
-              Delete
+              {t('common_delete')}
             </button>
           </div>
         </div>
@@ -443,8 +446,8 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       {!showBulkActions && (
         <div className="px-4 py-3 border-t border-border">
           <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-            <Lock className="w-3 h-3" />
-            <span>Your API key is stored locally</span>
+            <Lock className="w-3 h-3 flex-shrink-0" />
+            <span>{t('library_footer_local_key')}</span>
           </div>
         </div>
       )}

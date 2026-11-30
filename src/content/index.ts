@@ -10,6 +10,7 @@ import { injectPerplexity } from './injectors/perplexity';
 import { injectDeepSeek } from './injectors/deepseek';
 import type { PendingHandoff } from '../shared/types';
 import { captureFromPage } from './capture-context';
+import { disposeI18nStorageListener, initI18n, t } from '../i18n';
 
 // An injection retry must replace this build's listeners, not leave multiple
 // captures racing to answer the same popup connection.
@@ -17,6 +18,7 @@ const lifecycle = globalThis as typeof globalThis & { __movechatDisposeContent?:
 try { lifecycle.__movechatDisposeContent?.(); } catch { /* An older extension context may already be invalid. */ }
 let active = true;
 const cancelCaptures = new Set<() => void>();
+void initI18n();
 
 const getPlatform = (): 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'deepseek' | null => {
   const host = window.location.hostname;
@@ -51,7 +53,7 @@ const runScrape = async (platform: string, onProgress?: (cur: number, total: num
   if (platform === 'gemini') return await scrapeGemini(onProgress);
   if (platform === 'perplexity') return await scrapePerplexity(onProgress);
   if (platform === 'deepseek') return await scrapeDeepSeek(onProgress);
-  throw new Error('Unsupported platform');
+  throw new Error(t('error_unsupported_platform'));
 };
 
 const onConnect = (port: chrome.runtime.Port) => {
@@ -72,7 +74,7 @@ const onConnect = (port: chrome.runtime.Port) => {
 
   const platform = getPlatform();
   if (!platform) {
-    post({ type: 'error', error: 'Unsupported platform' });
+    post({ type: 'error', error: t('error_unsupported_platform') });
     finish();
     return;
   }
@@ -109,7 +111,7 @@ const onMessage = (
     if (request.action === 'SCRAPE_SESSION') {
       const platform = getPlatform();
       if (!platform) {
-        sendResponse({ error: 'Unsupported platform' });
+        sendResponse({ error: t('error_unsupported_platform') });
         return true;
       }
 
@@ -132,6 +134,7 @@ lifecycle.__movechatDisposeContent = () => {
   active = false;
   cancelCaptures.forEach(cancel => cancel());
   cancelCaptures.clear();
+  disposeI18nStorageListener();
   chrome.runtime.onConnect.removeListener(onConnect);
   chrome.runtime.onMessage.removeListener(onMessage);
   document.removeEventListener('DOMContentLoaded', onReady);

@@ -22,7 +22,7 @@
 
   <p align="center">
     <strong>Ever got stuck in a long Claude thread and wished you could instantly jump to ChatGPT, Gemini, Perplexity, or DeepSeek without losing text, code blocks, images, or attached files?</strong><br/>
-    MoveChat is a free, 100% open-source, privacy-first Chrome extension that lets you capture, transfer, and export your AI chats in 1-click.
+    MoveChat is a free, 100% open-source, privacy-first Chrome &amp; Firefox extension that lets you capture, transfer, and export your AI chats in 1-click.
   </p>
 
   <p align="center">
@@ -61,6 +61,7 @@ Buy a developer a coffee if you found this helpful:
 | 🔒 **100% Local & Safe** | All data stays strictly in your browser (`chrome.storage.local`). Zero tracking, zero telemetry, zero external servers. |
 | 🖼️ **Full Media & File Support** | Automatically extracts code blocks, inline images, generated artifacts, and attached documents during handoff. |
 | 📄 **Multi-Format Export** | Export any AI conversation to **Markdown (`.md`)**, **PDF**, or raw **JSON** for offline notes & documentation. |
+| 🌍 **Multilingual UI** | Available in 8 languages (`English`, `Русский`, `简体中文`, `Deutsch`, `Português (Brasil)`, `Español`, `Français`, `日本語`) with automatic browser detection and instant switching in Settings. |
 | 🧠 **Optional AI Compression** | Summarize long, verbose chat histories using your own API key (OpenAI / Anthropic / Gemini) before transferring. |
 | 🛡️ **Manifest V3 Compliant** | Built adhering strictly to Chrome Web Store MV3 security, privacy, and performance guidelines. |
 
@@ -152,7 +153,7 @@ npm run build:release
 npm run lint
 ```
 
-See [RELEASING.md](RELEASING.md) for reproducible packages and store-update instructions. Store versions are published separately from GitHub releases.
+See [RELEASING.md](RELEASING.md) for reproducible packages and store-update instructions. Store versions are published separately from GitHub releases. See [LOCALIZATION.md](LOCALIZATION.md) for adding or improving translations.
 
 ---
 
@@ -163,23 +164,30 @@ MoveChat/
 ├── src/
 │   ├── popup/                  # Extension Popup UI (React + Tailwind CSS)
 │   │   ├── components/         # Header, LibraryView, SessionDetailView, SettingsView, etc.
-│   │   └── hooks/              # Custom Chrome Storage Hooks
+│   │   └── hooks/              # Custom Chrome Storage & Capture Hooks
 │   ├── content/                # Content Scripts (Runs on AI web apps)
 │   │   ├── scrapers/           # ChatGPT, Claude, Gemini, Perplexity & DeepSeek scrapers
 │   │   ├── injectors/          # Prompt & file injectors for each target platform
+│   │   ├── capture-context.ts  # Capture provenance & active-tab checks
 │   │   ├── dom.ts              # DOM parsing & HTML-to-Markdown converter
 │   │   ├── index.ts            # Content script entry point & message listener
 │   │   └── storage.ts          # Content script storage helper
-│   ├── background/             # Service Worker (Tab navigation & CORS image proxy)
-│   │   └── index.ts
+│   ├── background/             # Background Script (Tab navigation, CORS proxy & session jobs)
+│   │   ├── capture.ts          # Tab capture orchestration
+│   │   ├── index.ts            # Extension entry point
+│   │   └── session-jobs.ts     # Resilient capture jobs
+│   ├── i18n/                   # Localization runtime, locale detection & pluralization
 │   └── shared/                 # Core Utilities & Types
 │       ├── types.ts            # Data interfaces (Session, Message, AttachedFile)
 │       ├── storage.ts          # Chrome storage wrapper
 │       ├── markdown.ts         # Markdown exporter
-│       ├── pdf.ts              # PDF exporter (jsPDF)
-│       └── compress.ts         # Optional AI summary/compression engine
-└── public/
-    └── manifest.json           # Chrome Manifest V3 configuration
+│       └── pdf.ts              # PDF exporter (jsPDF)
+├── public/
+│   ├── _locales/               # WebExtension translation catalogs (8 languages)
+│   └── manifest.json           # Extension Manifest V3 configuration
+├── scripts/                    # Release packaging & Firefox manifest conversion
+├── tests/                      # Vitest regression & localization test suite
+└── docs/                       # Landing page, privacy policy, and guides (GitHub Pages)
 ```
 
 ---

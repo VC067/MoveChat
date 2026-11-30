@@ -1,0 +1,462 @@
+{
+  "extName": {
+    "message": "MoveChat：AIチャットの保存・移行",
+    "description": "Extension name shown in the Chrome Web Store and browser."
+  },
+  "extDescription": {
+    "message": "AIチャットをワンクリックで保存。別のAIで会話を再開したり、Markdown、PDF、JSON、ZIPに書き出したりできます。"
+  },
+  "app_loading": {
+    "message": "読み込み中…"
+  },
+  "common_cancel": {
+    "message": "キャンセル"
+  },
+  "common_delete": {
+    "message": "削除"
+  },
+  "common_zip": {
+    "message": "ZIP"
+  },
+  "common_select_all": {
+    "message": "すべて選択"
+  },
+  "common_deselect_all": {
+    "message": "すべて解除"
+  },
+  "common_copied": {
+    "message": "コピーしました！"
+  },
+  "common_no_matches": {
+    "message": "「{query}」に一致する項目はありません"
+  },
+  "bulk_selected_other": {
+    "message": "{count} 件選択中"
+  },
+  "confirm_delete_selected_other": {
+    "message": "選択した {count} 件の会話を削除しますか？"
+  },
+  "count_messages_other": {
+    "message": "{count} 件のメッセージ"
+  },
+  "count_images_other": {
+    "message": "{count} 枚の画像"
+  },
+  "count_files_other": {
+    "message": "{count} 件のファイル"
+  },
+  "count_chats_other": {
+    "message": "{count} 件のチャット"
+  },
+  "count_conversations_other": {
+    "message": "{count} 件の会話"
+  },
+  "missing_images_warning_other": {
+    "message": "{count} 枚の画像を保存できませんでした。"
+  },
+  "header_back": {
+    "message": "戻る"
+  },
+  "header_star_tooltip": {
+    "message": "GitHub で MoveChat にスターを付ける"
+  },
+  "header_star_github": {
+    "message": "GitHub でスター"
+  },
+  "header_settings": {
+    "message": "設定"
+  },
+  "header_close": {
+    "message": "閉じる"
+  },
+  "library_platform_session": {
+    "message": "{platform} セッション"
+  },
+  "library_capture_description": {
+    "message": "この会話を保存して、エクスポートや移行、再開に利用できます。"
+  },
+  "library_saving": {
+    "message": "保存中…"
+  },
+  "library_save_conversation": {
+    "message": "会話を保存"
+  },
+  "library_open_supported_platform": {
+    "message": "進行中の会話を保存するには、Claude、ChatGPT、Gemini、DeepSeek、または Perplexity を開いてください。"
+  },
+  "library_just_captured": {
+    "message": "保存したばかり"
+  },
+  "library_search_placeholder": {
+    "message": "チャットを検索…"
+  },
+  "library_providers": {
+    "message": "プロバイダー"
+  },
+  "library_recent": {
+    "message": "最近"
+  },
+  "library_view_all": {
+    "message": "すべて表示"
+  },
+  "library_empty_title": {
+    "message": "保存されたセッションはまだありません"
+  },
+  "library_empty_subtitle": {
+    "message": "会話を保存してライブラリを作成しましょう。"
+  },
+  "library_footer_local_key": {
+    "message": "API キーはローカルに保存されます"
+  },
+  "provider_search_placeholder": {
+    "message": "{platform} のチャットを検索…"
+  },
+  "provider_empty": {
+    "message": "{platform} の会話はまだ保存されていません。"
+  },
+  "all_sessions_title": {
+    "message": "すべての会話"
+  },
+  "all_sessions_search_placeholder": {
+    "message": "会話を検索…"
+  },
+  "all_sessions_date": {
+    "message": "日付"
+  },
+  "date_filter_all": {
+    "message": "すべて"
+  },
+  "date_filter_today": {
+    "message": "今日"
+  },
+  "date_filter_week": {
+    "message": "今週"
+  },
+  "date_filter_month": {
+    "message": "今月"
+  },
+  "date_filter_year": {
+    "message": "今年"
+  },
+  "all_sessions_no_matches": {
+    "message": "条件に一致する会話はありません。"
+  },
+  "detail_edit_title_tooltip": {
+    "message": "タイトルを編集"
+  },
+  "detail_edit": {
+    "message": "編集"
+  },
+  "detail_captured_page": {
+    "message": "取得元ページ: {url}"
+  },
+  "detail_older_capture_no_source": {
+    "message": "旧バージョンの取得データのため、元のページが記録されていません。"
+  },
+  "detail_resuming_chat": {
+    "message": "チャットを再開中…"
+  },
+  "detail_resume_in_new_chat": {
+    "message": "新しいチャットで続ける"
+  },
+  "detail_ai_summary_title": {
+    "message": "AI 要約を生成"
+  },
+  "detail_ai_summary_desc": {
+    "message": "次の AI エージェントやチャットへ引き継ぐための要約を作成します。"
+  },
+  "detail_generating": {
+    "message": "生成中…"
+  },
+  "detail_generate_summary": {
+    "message": "要約を生成"
+  },
+  "detail_copy_summary": {
+    "message": "要約をコピー"
+  },
+  "detail_export": {
+    "message": "エクスポート"
+  },
+  "detail_export_md": {
+    "message": "Markdown (.md)"
+  },
+  "detail_export_pdf": {
+    "message": "PDF ドキュメント"
+  },
+  "detail_export_json": {
+    "message": "JSON (.json)"
+  },
+  "detail_export_zip": {
+    "message": "フル ZIP (.zip)"
+  },
+  "detail_copied_history": {
+    "message": "チャット履歴をコピーしました！"
+  },
+  "detail_copy_history": {
+    "message": "チャット履歴をコピー"
+  },
+  "detail_delete_session": {
+    "message": "このセッションを削除"
+  },
+  "delete_confirm_title": {
+    "message": "このセッションを削除しますか？"
+  },
+  "delete_confirm_desc": {
+    "message": "この操作は取り消せません。"
+  },
+  "delete_confirm_button": {
+    "message": "セッションを削除"
+  },
+  "settings_general": {
+    "message": "一般"
+  },
+  "settings_language": {
+    "message": "言語"
+  },
+  "settings_language_auto": {
+    "message": "自動"
+  },
+  "settings_theme": {
+    "message": "テーマ"
+  },
+  "settings_theme_light": {
+    "message": "ライト"
+  },
+  "settings_theme_dark": {
+    "message": "ダーク"
+  },
+  "settings_theme_system": {
+    "message": "システム"
+  },
+  "settings_auto_send": {
+    "message": "再開後に自動送信"
+  },
+  "settings_auto_send_desc": {
+    "message": "インポート後に自動で送信ボタンを押します。"
+  },
+  "settings_auto_send_aria": {
+    "message": "自動送信を切り替え"
+  },
+  "settings_ai_summary": {
+    "message": "AI 要約"
+  },
+  "settings_ai_summary_desc": {
+    "message": "引き継ぎ用の会話要約を生成する AI プロバイダーを設定します。"
+  },
+  "settings_provider": {
+    "message": "プロバイダー"
+  },
+  "settings_api_key": {
+    "message": "API キー"
+  },
+  "settings_api_key_placeholder": {
+    "message": "キーをここに貼り付け…"
+  },
+  "settings_api_key_toggle_aria": {
+    "message": "API キーの表示を切り替え"
+  },
+  "settings_model_name": {
+    "message": "モデル名"
+  },
+  "settings_summary_template": {
+    "message": "要約プロンプトテンプレート"
+  },
+  "settings_summary_template_desc": {
+    "message": "要約を生成するため、会話とともに AI へ送信されるプロンプトです。"
+  },
+  "settings_handoff_templates": {
+    "message": "引き継ぎテンプレート"
+  },
+  "settings_md_prompt": {
+    "message": "Markdown エクスポート用プロンプト"
+  },
+  "settings_pdf_prompt": {
+    "message": "PDF エクスポート用プロンプト"
+  },
+  "settings_saved": {
+    "message": "保存しました！"
+  },
+  "settings_save": {
+    "message": "設定を保存"
+  },
+  "settings_factory_reset": {
+    "message": "初期設定にリセット"
+  },
+  "settings_factory_reset_confirm": {
+    "message": "初期設定にリセットしてもよろしいですか？保存されたすべてのチャット、API キー、設定が削除されます。"
+  },
+  "error_no_api_key": {
+    "message": "API キーが設定されていません。設定画面から入力してください。"
+  },
+  "error_openai_failed": {
+    "message": "OpenAI API リクエストに失敗しました"
+  },
+  "error_anthropic_failed": {
+    "message": "Anthropic API リクエストに失敗しました"
+  },
+  "error_gemini_failed": {
+    "message": "Gemini API リクエストに失敗しました"
+  },
+  "error_unknown_provider": {
+    "message": "不明なプロバイダーです"
+  },
+  "error_open_destination_tab": {
+    "message": "移動先のタブを開けませんでした。"
+  },
+  "error_resume_failed": {
+    "message": "この会話を再開できませんでした。"
+  },
+  "error_summary_failed": {
+    "message": "要約の生成に失敗しました。"
+  },
+  "error_disconnected": {
+    "message": "MoveChat との接続が切れました。ポップアップを開き直してもう一度お試しください。"
+  },
+  "error_no_active_tab": {
+    "message": "アクティブなブラウザタブが見つかりません。"
+  },
+  "error_reopen_popup": {
+    "message": "MoveChat のポップアップを開き直してもう一度お試しください。"
+  },
+  "error_capture_failed": {
+    "message": "取得に失敗しました。"
+  },
+  "error_storage_full": {
+    "message": "ブラウザのローカルストレージの容量が不足しているため、この会話を保存できませんでした。"
+  },
+  "error_unsupported_page": {
+    "message": "非対応のページです。MoveChat は Claude、ChatGPT、Gemini、Perplexity、DeepSeek の会話に対応しています。"
+  },
+  "error_unsupported_platform": {
+    "message": "非対応のプラットフォームです"
+  },
+  "error_capture_timeout": {
+    "message": "処理が進まなくなったため、取得がタイムアウトしました。ページを再読み込みしてもう一度お試しください。"
+  },
+  "error_invalid_payload": {
+    "message": "取得したセッションデータが無効です。"
+  },
+  "error_tab_unavailable": {
+    "message": "対象のタブが利用できなくなりました。何も保存されませんでした。会話のタブからもう一度お試しください。"
+  },
+  "error_tab_navigated": {
+    "message": "取得中に対象のタブが別のページへ移動しました。何も保存されませんでした。会話のタブからもう一度お試しください。"
+  },
+  "error_tab_verify_failed": {
+    "message": "対象のタブを確認できませんでした。何も保存されませんでした。会話ページを再読み込みしてもう一度お試しください。"
+  },
+  "error_transfer_incomplete": {
+    "message": "会話の転送が完了しませんでした。もう一度保存をお試しください。"
+  },
+  "error_outdated_content_script": {
+    "message": "MoveChat のコンテンツスクリプトが古くなっています。ページを再読み込みしてもう一度お試しください。"
+  },
+  "error_wrong_page_source": {
+    "message": "対象のタブとは別のページから会話が取得されました。何も保存されませんでした。"
+  },
+  "error_unreachable_page": {
+    "message": "ページにアクセスできませんでした。タブを再読み込みしてもう一度お試しください。"
+  },
+  "error_unable_to_capture": {
+    "message": "取得できませんでした。対応している AI プラットフォームを開き、ページが完全に読み込まれていることを確認してください。"
+  },
+  "error_capture_refresh_detail": {
+    "message": "取得できませんでした。このチャットを取得するにはページを再読み込みしてください。（{detail}）"
+  },
+  "error_refresh_script_failed": {
+    "message": "取得スクリプトを更新できませんでした。会話のタブを再読み込みしてもう一度お試しください。"
+  },
+  "error_connect_failed": {
+    "message": "ページに接続できませんでした。タブを再読み込みしてもう一度お試しください。"
+  },
+  "error_page_changed_during_capture": {
+    "message": "取得中にページが変更されました。何も保存されませんでした。対象の会話の読み込みが完了してから再度取得してください。"
+  },
+  "error_chatgpt_identify_failed": {
+    "message": "アクティブな ChatGPT の会話を安全に特定できません。オーバーレイを閉じ、チャットを再読み込みしてもう一度お試しください。"
+  },
+  "error_chatgpt_duplicate_turns": {
+    "message": "ChatGPT に重複したターンが表示されています。チャットを再読み込みしてもう一度お試しください。"
+  },
+  "error_chatgpt_replaced_message": {
+    "message": "取得中に ChatGPT がメッセージを置き換えました。何も保存されませんでした。返信が完了してからもう一度お試しください。"
+  },
+  "error_chatgpt_message_not_loaded": {
+    "message": "ChatGPT で {total} 件中 {current} 件目のメッセージが読み込まれませんでした。何も保存されませんでした。チャットタブを開いたままもう一度お試しください。"
+  },
+  "error_chatgpt_changed_message": {
+    "message": "取得中に ChatGPT がメッセージを変更しました。何も保存されませんでした。チャットタブを開いたままもう一度お試しください。"
+  },
+  "error_chatgpt_message_not_displayed": {
+    "message": "ChatGPT で {total} 件中 {current} 件目のメッセージが表示されませんでした。何も保存されませんでした。"
+  },
+  "error_chatgpt_changed_conversation": {
+    "message": "取得中に ChatGPT が会話を切り替えました。何も保存されませんでした。チャットを再読み込みしてもう一度お試しください。"
+  },
+  "error_chatgpt_changed_conversations": {
+    "message": "取得中に ChatGPT が別の会話に切り替わりました。何も保存されませんでした。チャットの読み込みを待ってから再度取得してください。"
+  },
+  "error_chatgpt_no_messages": {
+    "message": "メッセージが見つかりません。チャットセッションを開いていますか？"
+  },
+  "error_chatgpt_content_changed": {
+    "message": "取得中に ChatGPT が会話内容を変更または置換しました。何も保存されませんでした。返信が完了してから再度取得してください。"
+  },
+  "error_claude_no_messages": {
+    "message": "メッセージが見つかりません。Claude のチャットを開いてもう一度お試しください。"
+  },
+  "error_gemini_no_messages": {
+    "message": "メッセージが見つかりません。アクティブな Gemini の会話を開いていますか？"
+  },
+  "error_perplexity_no_messages": {
+    "message": "メッセージが見つかりません。Perplexity のスレッドを開いていますか？"
+  },
+  "error_deepseek_no_container": {
+    "message": "DeepSeek の会話コンテナが見つかりませんでした。チャット画面を開いていますか？"
+  },
+  "error_deepseek_no_messages": {
+    "message": "メッセージが見つかりません。アクティブな DeepSeek の会話を開いていますか？"
+  },
+  "progress_starting_capture": {
+    "message": "取得を開始しています…"
+  },
+  "progress_saving_library": {
+    "message": "ライブラリに保存しています…"
+  },
+  "progress_loading_chatgpt_history": {
+    "message": "ChatGPT の履歴を読み込み中…"
+  },
+  "progress_checking_attachments": {
+    "message": "添付ファイルを確認しています…"
+  },
+  "progress_loading_message_of": {
+    "message": "メッセージ読み込み中（{current}/{total}）…"
+  },
+  "progress_finding_messages": {
+    "message": "メッセージを検索しています…"
+  },
+  "progress_finding_platform_messages": {
+    "message": "{platform} のメッセージを検索中…"
+  },
+  "progress_loading_images": {
+    "message": "画像を読み込んでいます…"
+  },
+  "progress_processing_message": {
+    "message": "メッセージ処理中（{current}/{total}）…"
+  },
+  "progress_processing_turn": {
+    "message": "ターンを処理中（{current}/{total}）…"
+  },
+  "progress_finding_scroll_container": {
+    "message": "スクロールコンテナを検索中…"
+  },
+  "progress_scrolling_to_top": {
+    "message": "先頭へスクロールしています…"
+  },
+  "progress_scrolling_conversation": {
+    "message": "会話をスクロールしています…"
+  },
+  "progress_found_messages_other": {
+    "message": "{count} 件のメッセージを検出…"
+  }
+}

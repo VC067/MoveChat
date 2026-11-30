@@ -1,5 +1,6 @@
 import type { Message, AttachedFile, Session } from '../../shared/types';
 import { elementToMarkdown } from '../dom';
+import { t } from '../../i18n';
 
 // Wait for an image element to complete loading
 function waitForImageLoad(img: HTMLImageElement, timeoutMs = 5000): Promise<void> {
@@ -131,7 +132,7 @@ async function imageToBase64(img: HTMLImageElement): Promise<string> {
 export const scrapeGemini = async (
   onProgress?: (current: number, total: number, step: string) => void
 ): Promise<Omit<Session, 'id' | 'platform'>> => {
-  onProgress?.(0, 1, 'Finding Gemini messages...');
+  onProgress?.(0, 1, t('progress_finding_platform_messages', { platform: 'Gemini' }));
 
   const querySelectors = [
     'user-query',
@@ -161,7 +162,7 @@ export const scrapeGemini = async (
   }
 
   if (rawBlocks.length === 0) {
-    throw new Error('No messages found. Are you inside an active Gemini conversation?');
+    throw new Error(t('error_gemini_no_messages'));
   }
 
   // Deduplicate: remove blocks that are children of other selected blocks
@@ -169,7 +170,7 @@ export const scrapeGemini = async (
     return !rawBlocks.some(other => other !== block && other.contains(block));
   });
 
-  onProgress?.(0, messageBlocks.length, 'Loading images...');
+  onProgress?.(0, messageBlocks.length, t('progress_loading_images'));
 
   // Quick pre-load of images on the page (1.5s max timeout)
   const allPageImages = Array.from(document.querySelectorAll('img')) as HTMLImageElement[];
@@ -181,7 +182,7 @@ export const scrapeGemini = async (
 
   for (let i = 0; i < messageBlocks.length; i++) {
     const block = messageBlocks[i];
-    onProgress?.(i + 1, messageBlocks.length, `Processing message ${i + 1}/${messageBlocks.length}...`);
+    onProgress?.(i + 1, messageBlocks.length, t('progress_processing_message', { current: i + 1, total: messageBlocks.length }));
 
     const tag = block.tagName.toLowerCase();
     const testId = block.getAttribute('data-test-id') || '';

@@ -11,6 +11,7 @@
   - **Markdown (.md):** Clean text with proper headings, code fences, and frontmatter. Ready to paste or save into Obsidian, Notion, Logseq, or GitHub.
   - **JSON:** Complete raw message data, timestamps, roles, and metadata for backups or custom tooling.
 - **Local Searchable Library:** Browse, search, filter, and organize past captured sessions locally in the extension popup.
+- **Multilingual Interface:** Available in 8 languages (English, Russian, Simplified Chinese, German, Brazilian Portuguese, Spanish, French, and Japanese) with automatic browser language detection and instant switching in Settings.
 - **Privacy First:** 100% client-side. No remote database, no telemetry, no analytics. Data is stored strictly in your browser's local storage.
 
 ## How It Works

@@ -1,3 +1,5 @@
+import type { LanguagePreference } from '../i18n/types';
+
 export interface AttachedFile {
   name: string;
   type: string;
@@ -52,6 +54,7 @@ export interface AISummarySettings {
 }
 
 export interface Settings {
+  language: LanguagePreference;
   theme: 'light' | 'dark' | 'system';
   autoSend: boolean;
   handoffTemplatePdf: string;

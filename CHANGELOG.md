@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0
+
+- Localize the popup, background messages, content-script notices, and manifest description in English (`en`), Russian (`ru`), Simplified Chinese (`zh_CN`), German (`de`), Brazilian Portuguese (`pt_BR`), Spanish (`es`), French (`fr`), and Japanese (`ja`). Chrome also gets a localized extension name.
+- Detect the browser language automatically and fall back to English for unsupported languages.
+- Switch the popup language instantly with the Language selector in Settings.
+- Add [LOCALIZATION.md](LOCALIZATION.md) with instructions for maintaining and adding translations.
+
 ## v1.2.2
 
 ### Fixed

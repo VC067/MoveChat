@@ -1,5 +1,6 @@
 import type { Message, AttachedFile, Session } from '../../shared/types';
 import { elementToMarkdown } from '../dom';
+import { t, tp } from '../../i18n';
 
 function waitForImageLoad(img: HTMLImageElement, timeoutMs = 5000): Promise<void> {
   return new Promise((resolve) => {
@@ -83,11 +84,11 @@ function waitForRender(ms: number): Promise<void> {
 export const scrapeDeepSeek = async (
   onProgress?: (current: number, total: number, step: string) => void
 ): Promise<Omit<Session, 'id' | 'platform'>> => {
-  onProgress?.(0, 1, 'Finding scroll container...');
+  onProgress?.(0, 1, t('progress_finding_scroll_container'));
 
   const scrollContainer = document.querySelector('div.ds-virtual-list') as HTMLElement | null;
   if (!scrollContainer) {
-    throw new Error('Could not find the DeepSeek conversation container. Are you in a chat?');
+    throw new Error(t('error_deepseek_no_container'));
   }
 
   const collectedMessages = new Map<string, { element: HTMLElement; index: number }>();
@@ -124,7 +125,7 @@ export const scrapeDeepSeek = async (
     if (document.hidden) scrollContainer.dispatchEvent(new Event('scroll'));
   };
 
-  onProgress?.(0, 1, 'Scrolling to top...');
+  onProgress?.(0, 1, t('progress_scrolling_to_top'));
   scrollTo(0);
   await waitForRender(400);
   collectVisible();
@@ -134,7 +135,7 @@ export const scrapeDeepSeek = async (
   // to render at the edge of the current viewport, especially in a background tab.
   const scrollDistance = Math.max(1, Math.floor(viewportHeight / 2));
 
-  onProgress?.(0, 1, 'Scrolling through conversation...');
+  onProgress?.(0, 1, t('progress_scrolling_conversation'));
 
   let scrollStep = 0;
   let lastCount = -1;
@@ -161,7 +162,7 @@ export const scrapeDeepSeek = async (
 
     const totalHeight = scrollContainer.scrollHeight;
     const steps = Math.max(1, Math.ceil((totalHeight - viewportHeight) / scrollDistance));
-    onProgress?.(Math.min(scrollStep, steps), steps, `Found ${totalMessages} messages so far...`);
+    onProgress?.(Math.min(scrollStep, steps), steps, tp('progress_found_messages', totalMessages));
 
     const atBottom = scrollContainer.scrollTop + scrollContainer.clientHeight >= scrollContainer.scrollHeight - 10;
     if (atBottom && stagnantPasses >= MAX_STAGNANT_PASSES) break;
@@ -180,10 +181,10 @@ export const scrapeDeepSeek = async (
 
   const totalFound = collectedMessages.size;
   if (totalFound === 0) {
-    throw new Error('No messages found. Are you inside an active DeepSeek conversation?');
+    throw new Error(t('error_deepseek_no_messages'));
   }
 
-  onProgress?.(0, totalFound, 'Loading images...');
+  onProgress?.(0, totalFound, t('progress_loading_images'));
 
   const allPageImages = Array.from(document.querySelectorAll('img')) as HTMLImageElement[];
   await Promise.all(allPageImages.map(img => waitForImageLoad(img, 2000)));
@@ -202,7 +203,7 @@ export const scrapeDeepSeek = async (
 
   for (let i = 0; i < sortedEntries.length; i++) {
     const { element: msgEl } = sortedEntries[i][1];
-    onProgress?.(i + 1, sortedEntries.length, `Processing message ${i + 1}/${sortedEntries.length}...`);
+    onProgress?.(i + 1, sortedEntries.length, t('progress_processing_message', { current: i + 1, total: sortedEntries.length }));
 
     const isAssistant = msgEl.matches('.ds-assistant-message-main-content') ||
       msgEl.querySelector('.ds-assistant-message-main-content') !== null;
