@@ -8,6 +8,8 @@ import type { PendingHandoff, Session, Settings } from '../../shared/types';
 import { generateMarkdown } from '../../shared/markdown';
 import { generatePdf } from '../../shared/pdf';
 import PlatformLogo from './PlatformLogo';
+import { t } from '../../i18n';
+import { useI18n } from '../../i18n/useI18n';
 
 interface SessionDetailViewProps {
   session: Session;
@@ -27,7 +29,7 @@ const platformLabels: Record<string, string> = {
 
 async function generateAiSummary(session: Session, settings: Settings): Promise<string> {
   const s = settings.aiSummary;
-  if (!s.apiKey) throw new Error('No API key set. Configure in Settings.');
+  if (!s.apiKey) throw new Error(t('error_no_api_key'));
 
   // Build conversation text for the LLM
   const conversationText = session.messages
@@ -51,7 +53,7 @@ async function generateAiSummary(session: Session, settings: Settings): Promise<
     });
     if (!response.ok) {
       const err = await response.json();
-      throw new Error(err.error?.message || 'OpenAI API request failed');
+      throw new Error(err.error?.message || t('error_openai_failed'));
     }
     const data = await response.json();
     return data.choices[0]?.message?.content || '';
@@ -71,7 +73,7 @@ async function generateAiSummary(session: Session, settings: Settings): Promise<
     });
     if (!response.ok) {
       const errText = await response.text();
-      throw new Error(errText || 'Anthropic API request failed');
+      throw new Error(errText || t('error_anthropic_failed'));
     }
     const data = await response.json();
     return data.content[0]?.text || '';
@@ -87,13 +89,13 @@ async function generateAiSummary(session: Session, settings: Settings): Promise<
     });
     if (!response.ok) {
       const err = await response.json();
-      throw new Error(err.error?.message || 'Gemini API request failed');
+      throw new Error(err.error?.message || t('error_gemini_failed'));
     }
     const data = await response.json();
     return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
   }
 
-  throw new Error('Unknown provider');
+  throw new Error(t('error_unknown_provider'));
 }
 
 export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
@@ -102,6 +104,7 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
   onDelete,
   onUpdateTitle,
 }) => {
+  const { t: translate, tp, intlLocale } = useI18n();
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [editedTitle, setEditedTitle] = useState(session.title);
   const [copied, setCopied] = useState(false);
@@ -250,10 +253,10 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
         { action: string; pending: PendingHandoff; temporary: boolean },
         { success?: boolean; error?: string }
       >({ action: 'RESUME_CHAT', pending, temporary });
-      if (!result.success) throw new Error(result.error || 'Unable to open the destination tab.');
+      if (!result.success) throw new Error(result.error || translate('error_open_destination_tab'));
       window.close();
     } catch (err) {
-      setResumeError(err instanceof Error ? err.message : 'Unable to resume this conversation.');
+      setResumeError(err instanceof Error ? err.message : translate('error_resume_failed'));
       setResuming(null);
     }
   };
@@ -266,7 +269,7 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
       const result = await generateAiSummary(session, settings!);
       setSummaryResult(result);
     } catch (err) {
-      setSummaryError(err instanceof Error ? err.message : 'Failed to generate summary.');
+      setSummaryError(err instanceof Error ? err.message : translate('error_summary_failed'));
     } finally {
       setSummaryLoading(false);
     }
@@ -304,34 +307,34 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
               <button
                 onClick={() => setIsEditingTitle(true)}
                 className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground cursor-pointer flex-shrink-0 transition-colors"
-                title="Edit Title"
+                title={translate('detail_edit_title_tooltip')}
               >
-                <span className="text-xs font-medium">Edit</span>
+                <span className="text-xs font-medium">{translate('detail_edit')}</span>
               </button>
             </div>
           )}
           <div className="flex items-center gap-2 mt-1.5">
             <PlatformLogo platform={session.platform} className="w-3.5 h-3.5" />
             <p className="text-xs text-muted-foreground">
-              {platformLabels[session.platform]} · {new Date(session.savedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })} · {new Date(session.savedAt).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
+              {platformLabels[session.platform]} · {new Date(session.savedAt).toLocaleDateString(intlLocale, { month: 'short', day: 'numeric', year: 'numeric' })} · {new Date(session.savedAt).toLocaleTimeString(intlLocale, { hour: '2-digit', minute: '2-digit' })}
             </p>
           </div>
           <p className="text-xs text-muted-foreground mt-2 break-all">
-            {session.sourceUrl ? <>Captured page: {session.sourceUrl}</> : 'Older capture — source page was not recorded.'}
+            {session.sourceUrl ? translate('detail_captured_page', { url: session.sourceUrl }) : translate('detail_older_capture_no_source')}
           </p>
         </div>
 
         {/* Metadata Chips */}
         <div className="flex items-center gap-2">
-          <div className="chip">
+          <div className="chip" title={tp('count_messages', session.messageCount)}>
             <MessageSquare className="w-3 h-3" />
             <span>{session.messageCount}</span>
           </div>
-          <div className="chip">
+          <div className="chip" title={tp('count_images', session.imageCount)}>
             <Image className="w-3 h-3" />
             <span>{session.imageCount}</span>
           </div>
-          <div className="chip">
+          <div className="chip" title={tp('count_files', session.fileCount)}>
             <Paperclip className="w-3 h-3" />
             <span>{session.fileCount}</span>
           </div>
@@ -339,7 +342,7 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
 
         {!!session.missingImageCount && (
           <p role="status" className="text-xs text-destructive">
-            {session.missingImageCount} {session.missingImageCount === 1 ? 'image couldn’t' : 'images couldn’t'} be saved.
+            {tp('missing_images_warning', session.missingImageCount)}
           </p>
         )}
 
@@ -350,8 +353,8 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
             disabled={resuming !== null}
             className="btn-primary"
           >
-            <Play className="w-4 h-4 fill-current" />
-            {resuming ? 'Resuming chat...' : 'Resume in new chat'}
+            <Play className="w-4 h-4 fill-current flex-shrink-0" />
+            <span>{resuming ? translate('detail_resuming_chat') : translate('detail_resume_in_new_chat')}</span>
           </button>
 
           {showPlatformDropdown && (
@@ -379,12 +382,12 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
             <div className="w-8 h-8 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0 mt-0.5">
               <Sparkles className="w-4 h-4 text-muted-foreground" />
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <label className="text-sm font-medium text-foreground block">
-                Generate AI Summary
+                {translate('detail_ai_summary_title')}
               </label>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                Create a handoff-ready summary for the next AI agent or chat.
+                {translate('detail_ai_summary_desc')}
               </p>
 
               <button
@@ -394,13 +397,13 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
               >
                 {summaryLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Generating...
+                    <Loader2 className="w-4 h-4 animate-spin flex-shrink-0" />
+                    <span>{translate('detail_generating')}</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4" />
-                    Generate summary
+                    <Sparkles className="w-4 h-4 flex-shrink-0" />
+                    <span>{translate('detail_generate_summary')}</span>
                   </>
                 )}
               </button>
@@ -424,12 +427,12 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
                     {summaryCopied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        Copied!
+                        {translate('common_copied')}
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        Copy summary
+                        {translate('detail_copy_summary')}
                       </>
                     )}
                   </button>
@@ -442,36 +445,36 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
         {/* Export Section */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-1">
-            Export
+            {translate('detail_export')}
           </h3>
           <div className="grid grid-cols-2 gap-2.5">
             <button
               onClick={handleDownloadMd}
-              className="flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer"
+              className="min-w-0 flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer text-center"
             >
               <FileText className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              <span>Markdown (.md)</span>
+              <span className="truncate">{translate('detail_export_md')}</span>
             </button>
             <button
               onClick={handleDownloadPdf}
-              className="flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer"
+              className="min-w-0 flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer text-center"
             >
               <FileText className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              <span>PDF Document</span>
+              <span className="truncate">{translate('detail_export_pdf')}</span>
             </button>
             <button
               onClick={handleDownloadJson}
-              className="flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer"
+              className="min-w-0 flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer text-center"
             >
               <FileCode className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              <span>JSON (.json)</span>
+              <span className="truncate">{translate('detail_export_json')}</span>
             </button>
             <button
               onClick={handleSaveZip}
-              className="flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer"
+              className="min-w-0 flex items-center justify-center gap-2 py-3 px-3 border border-border bg-card hover:bg-secondary rounded-2xl transition-colors text-xs font-medium cursor-pointer text-center"
             >
               <Archive className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              <span>Full ZIP (.zip)</span>
+              <span className="truncate">{translate('detail_export_zip')}</span>
             </button>
           </div>
         </div>
@@ -487,7 +490,7 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
             ) : (
               <Copy className="w-4 h-4 text-muted-foreground flex-shrink-0" />
             )}
-            <span>{copied ? 'Copied chat history!' : 'Copy chat history'}</span>
+            <span>{copied ? translate('detail_copied_history') : translate('detail_copy_history')}</span>
           </button>
         </div>
 
@@ -498,7 +501,7 @@ export const SessionDetailView: React.FC<SessionDetailViewProps> = ({
             className="w-full flex items-center justify-center gap-2 py-2.5 text-destructive hover:bg-destructive/10 rounded-2xl text-sm font-medium cursor-pointer bg-transparent transition-colors"
           >
             <Trash2 className="w-4 h-4" />
-            Delete this session
+            {translate('detail_delete_session')}
           </button>
         </div>
       </div>

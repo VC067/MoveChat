@@ -6,6 +6,7 @@ import type { Session } from '../../shared/types';
 import { generateMarkdown } from '../../shared/markdown';
 import JSZip from 'jszip';
 import PlatformLogo from './PlatformLogo';
+import { useI18n } from '../../i18n/useI18n';
 
 interface AllSessionsViewProps {
   sessions: Session[];
@@ -52,6 +53,7 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
   onDeleteSessions,
   onBack,
 }) => {
+  const { t, tp, intlLocale } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [dateFilter, setDateFilter] = useState<DateFilter>('all');
@@ -80,7 +82,7 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
   };
 
   const handleBulkDelete = () => {
-    if (confirm(`Delete ${selectedIds.length} selected conversations?`)) {
+    if (confirm(tp('confirm_delete_selected', selectedIds.length))) {
       onDeleteSessions(selectedIds);
       setSelectedIds([]);
     }
@@ -129,7 +131,7 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
 
   const formatDate = (dateStr: string) => {
     const d = new Date(dateStr);
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    return d.toLocaleDateString(intlLocale, { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
   const showBulkActions = selectedIds.length > 0;
@@ -138,10 +140,11 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
     <div className="flex-1 overflow-y-auto flex flex-col bg-background select-none">
       <div className="flex-1 px-4 pt-2 pb-4 space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-foreground">All Conversations</h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-lg font-semibold text-foreground">{t('all_sessions_title')}</h2>
           <button
             onClick={onBack}
+            aria-label={t('header_close')}
             className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
           >
             <X className="w-5 h-5" />
@@ -153,7 +156,7 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Search conversations..."
+            placeholder={t('all_sessions_search_placeholder')}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             className="w-full text-sm pl-10 pr-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10 transition-all"
@@ -163,7 +166,7 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
         {/* Provider Filters */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-1">
-            Providers
+            {t('library_providers')}
           </h3>
           <div className="flex flex-wrap gap-2">
             {(['chatgpt', 'claude', 'gemini', 'perplexity', 'deepseek'] as const).map(platform => {
@@ -192,15 +195,15 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
         {/* Date Filters */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-1">
-            Date
+            {t('all_sessions_date')}
           </h3>
           <div className="flex flex-wrap gap-2">
             {([
-              { value: 'all', label: 'All time' },
-              { value: 'today', label: 'Today' },
-              { value: 'week', label: 'This week' },
-              { value: 'month', label: 'This month' },
-              { value: 'year', label: 'This year' },
+              { value: 'all', label: t('date_filter_all') },
+              { value: 'today', label: t('date_filter_today') },
+              { value: 'week', label: t('date_filter_week') },
+              { value: 'month', label: t('date_filter_month') },
+              { value: 'year', label: t('date_filter_year') },
             ] as const).map(opt => (
               <button
                 key={opt.value}
@@ -218,16 +221,16 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
         </div>
 
         {/* Results count + Select All */}
-        <div className="flex items-center justify-between px-1">
+        <div className="flex items-center justify-between gap-2 px-1">
           <span className="text-xs text-muted-foreground">
-            {filteredSessions.length} {filteredSessions.length === 1 ? 'conversation' : 'conversations'}
+            {tp('count_conversations', filteredSessions.length)}
           </span>
           {filteredSessions.length > 0 && (
             <button
               onClick={toggleSelectAll}
-              className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer whitespace-nowrap"
             >
-              {selectedIds.length === filteredSessions.length ? 'Deselect all' : 'Select all'}
+              {selectedIds.length === filteredSessions.length ? t('common_deselect_all') : t('common_select_all')}
             </button>
           )}
         </div>
@@ -271,31 +274,31 @@ export const AllSessionsView: React.FC<AllSessionsViewProps> = ({
           </div>
         ) : (
           <div className="text-center py-12 text-muted-foreground text-xs">
-            No conversations match your filters.
+            {t('all_sessions_no_matches')}
           </div>
         )}
       </div>
 
       {/* Bulk Actions Bar */}
       {showBulkActions && (
-        <div className="px-4 py-3 bg-background/80 backdrop-blur-md border-t border-border flex items-center justify-between select-none">
-          <span className="text-sm font-medium text-foreground">
-            {selectedIds.length} Selected
+        <div className="px-4 py-3 bg-background/80 backdrop-blur-md border-t border-border flex items-center justify-between gap-2 select-none">
+          <span className="text-sm font-medium text-foreground min-w-0 truncate">
+            {tp('bulk_selected', selectedIds.length)}
           </span>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-shrink-0">
             <button
               onClick={handleBulkExport}
               className="flex items-center gap-1.5 py-2 px-4 border border-border hover:bg-secondary rounded-xl text-sm font-medium cursor-pointer transition-colors"
             >
               <Download className="w-4 h-4" />
-              ZIP
+              {t('common_zip')}
             </button>
             <button
               onClick={handleBulkDelete}
               className="flex items-center gap-1.5 py-2 px-4 bg-destructive text-destructive-foreground hover:opacity-90 rounded-xl text-sm font-medium cursor-pointer transition-opacity"
             >
               <Trash2 className="w-4 h-4" />
-              Delete
+              {t('common_delete')}
             </button>
           </div>
         </div>

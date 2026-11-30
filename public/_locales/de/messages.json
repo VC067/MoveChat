@@ -1,0 +1,490 @@
+{
+  "extName": {
+    "message": "MoveChat – KI-Chats speichern und übertragen",
+    "description": "Extension name shown in the Chrome Web Store and browser."
+  },
+  "extDescription": {
+    "message": "KI-Chats mit einem Klick speichern, auf einer anderen Plattform fortsetzen oder als Markdown, PDF, JSON und ZIP exportieren.",
+    "description": "Extension description shown in the browser extension manager and manifest."
+  },
+  "app_loading": {
+    "message": "Wird geladen..."
+  },
+  "common_cancel": {
+    "message": "Abbrechen"
+  },
+  "common_delete": {
+    "message": "Löschen"
+  },
+  "common_zip": {
+    "message": "ZIP"
+  },
+  "common_select_all": {
+    "message": "Alle auswählen"
+  },
+  "common_deselect_all": {
+    "message": "Auswahl aufheben"
+  },
+  "common_copied": {
+    "message": "Kopiert!"
+  },
+  "common_no_matches": {
+    "message": "Keine Treffer für „{query}“"
+  },
+  "bulk_selected_one": {
+    "message": "{count} ausgewählt"
+  },
+  "bulk_selected_other": {
+    "message": "{count} ausgewählt"
+  },
+  "confirm_delete_selected_one": {
+    "message": "{count} ausgewählte Unterhaltung löschen?"
+  },
+  "confirm_delete_selected_other": {
+    "message": "{count} ausgewählte Unterhaltungen löschen?"
+  },
+  "count_messages_one": {
+    "message": "{count} Nachricht"
+  },
+  "count_messages_other": {
+    "message": "{count} Nachrichten"
+  },
+  "count_images_one": {
+    "message": "{count} Bild"
+  },
+  "count_images_other": {
+    "message": "{count} Bilder"
+  },
+  "count_files_one": {
+    "message": "{count} Datei"
+  },
+  "count_files_other": {
+    "message": "{count} Dateien"
+  },
+  "count_chats_one": {
+    "message": "{count} Chat"
+  },
+  "count_chats_other": {
+    "message": "{count} Chats"
+  },
+  "count_conversations_one": {
+    "message": "{count} Unterhaltung"
+  },
+  "count_conversations_other": {
+    "message": "{count} Unterhaltungen"
+  },
+  "missing_images_warning_one": {
+    "message": "{count} Bild konnte nicht gespeichert werden."
+  },
+  "missing_images_warning_other": {
+    "message": "{count} Bilder konnten nicht gespeichert werden."
+  },
+  "header_back": {
+    "message": "Zurück"
+  },
+  "header_star_tooltip": {
+    "message": "MoveChat auf GitHub mit einem Stern markieren"
+  },
+  "header_star_github": {
+    "message": "GitHub-Stern"
+  },
+  "header_settings": {
+    "message": "Einstellungen"
+  },
+  "header_close": {
+    "message": "Schließen"
+  },
+  "library_platform_session": {
+    "message": "{platform}-Sitzung"
+  },
+  "library_capture_description": {
+    "message": "Unterhaltung zum Exportieren, Übertragen oder Fortsetzen speichern."
+  },
+  "library_saving": {
+    "message": "Wird gespeichert..."
+  },
+  "library_save_conversation": {
+    "message": "Unterhaltung speichern"
+  },
+  "library_open_supported_platform": {
+    "message": "Claude, ChatGPT, Gemini, DeepSeek oder Perplexity öffnen, um eine aktive Unterhaltung zu erfassen."
+  },
+  "library_just_captured": {
+    "message": "Gerade erfasst"
+  },
+  "library_search_placeholder": {
+    "message": "Chats durchsuchen..."
+  },
+  "library_providers": {
+    "message": "Anbieter"
+  },
+  "library_recent": {
+    "message": "Zuletzt"
+  },
+  "library_view_all": {
+    "message": "Alle anzeigen"
+  },
+  "library_empty_title": {
+    "message": "Noch keine Sitzungen gespeichert"
+  },
+  "library_empty_subtitle": {
+    "message": "Unterhaltungen erfassen, um die Bibliothek aufzubauen."
+  },
+  "library_footer_local_key": {
+    "message": "API-Schlüssel wird lokal gespeichert"
+  },
+  "provider_search_placeholder": {
+    "message": "{platform}-Chats durchsuchen..."
+  },
+  "provider_empty": {
+    "message": "Noch keine {platform}-Unterhaltungen gespeichert."
+  },
+  "all_sessions_title": {
+    "message": "Alle Unterhaltungen"
+  },
+  "all_sessions_search_placeholder": {
+    "message": "Unterhaltungen durchsuchen..."
+  },
+  "all_sessions_date": {
+    "message": "Datum"
+  },
+  "date_filter_all": {
+    "message": "Alle"
+  },
+  "date_filter_today": {
+    "message": "Heute"
+  },
+  "date_filter_week": {
+    "message": "Diese Woche"
+  },
+  "date_filter_month": {
+    "message": "Dieser Monat"
+  },
+  "date_filter_year": {
+    "message": "Dieses Jahr"
+  },
+  "all_sessions_no_matches": {
+    "message": "Keine Unterhaltungen entsprechen den Filtern."
+  },
+  "detail_edit_title_tooltip": {
+    "message": "Titel bearbeiten"
+  },
+  "detail_edit": {
+    "message": "Bearbeiten"
+  },
+  "detail_captured_page": {
+    "message": "Erfasste Seite: {url}"
+  },
+  "detail_older_capture_no_source": {
+    "message": "Ältere Erfassung – Quellseite wurde nicht gespeichert."
+  },
+  "detail_resuming_chat": {
+    "message": "Chat wird fortgesetzt..."
+  },
+  "detail_resume_in_new_chat": {
+    "message": "In neuem Chat fortsetzen"
+  },
+  "detail_ai_summary_title": {
+    "message": "KI-Zusammenfassung erstellen"
+  },
+  "detail_ai_summary_desc": {
+    "message": "Zusammenfassung zur Übergabe an den nächsten KI-Agenten oder Chat erstellen."
+  },
+  "detail_generating": {
+    "message": "Wird erstellt..."
+  },
+  "detail_generate_summary": {
+    "message": "Zusammenfassung erstellen"
+  },
+  "detail_copy_summary": {
+    "message": "Zusammenfassung kopieren"
+  },
+  "detail_export": {
+    "message": "Exportieren"
+  },
+  "detail_export_md": {
+    "message": "Markdown (.md)"
+  },
+  "detail_export_pdf": {
+    "message": "PDF-Dokument"
+  },
+  "detail_export_json": {
+    "message": "JSON (.json)"
+  },
+  "detail_export_zip": {
+    "message": "Komplett-ZIP (.zip)"
+  },
+  "detail_copied_history": {
+    "message": "Chatverlauf kopiert!"
+  },
+  "detail_copy_history": {
+    "message": "Chatverlauf kopieren"
+  },
+  "detail_delete_session": {
+    "message": "Diese Sitzung löschen"
+  },
+  "delete_confirm_title": {
+    "message": "Diese Sitzung löschen?"
+  },
+  "delete_confirm_desc": {
+    "message": "Diese Aktion kann nicht rückgängig gemacht werden."
+  },
+  "delete_confirm_button": {
+    "message": "Sitzung löschen"
+  },
+  "settings_general": {
+    "message": "Allgemein"
+  },
+  "settings_language": {
+    "message": "Sprache"
+  },
+  "settings_language_auto": {
+    "message": "Automatisch"
+  },
+  "settings_theme": {
+    "message": "Design"
+  },
+  "settings_theme_light": {
+    "message": "Hell"
+  },
+  "settings_theme_dark": {
+    "message": "Dunkel"
+  },
+  "settings_theme_system": {
+    "message": "System"
+  },
+  "settings_auto_send": {
+    "message": "Nach dem Fortsetzen automatisch senden"
+  },
+  "settings_auto_send_desc": {
+    "message": "Nach dem Importieren automatisch absenden."
+  },
+  "settings_auto_send_aria": {
+    "message": "Automatisches Senden umschalten"
+  },
+  "settings_ai_summary": {
+    "message": "KI-Zusammenfassung"
+  },
+  "settings_ai_summary_desc": {
+    "message": "KI-Anbieter für Zusammenfassungen zur Gesprächsübergabe festlegen."
+  },
+  "settings_provider": {
+    "message": "Anbieter"
+  },
+  "settings_api_key": {
+    "message": "API-Schlüssel"
+  },
+  "settings_api_key_placeholder": {
+    "message": "Schlüssel hier einfügen..."
+  },
+  "settings_api_key_toggle_aria": {
+    "message": "Sichtbarkeit des API-Schlüssels umschalten"
+  },
+  "settings_model_name": {
+    "message": "Modellname"
+  },
+  "settings_summary_template": {
+    "message": "Prompt-Vorlage für Zusammenfassung"
+  },
+  "settings_summary_template_desc": {
+    "message": "Dieser Prompt wird zusammen mit der Unterhaltung an die KI gesendet, um die Zusammenfassung zu erstellen."
+  },
+  "settings_handoff_templates": {
+    "message": "Übergabevorlagen"
+  },
+  "settings_md_prompt": {
+    "message": "Markdown-Export-Prompt"
+  },
+  "settings_pdf_prompt": {
+    "message": "PDF-Export-Prompt"
+  },
+  "settings_saved": {
+    "message": "Gespeichert!"
+  },
+  "settings_save": {
+    "message": "Einstellungen speichern"
+  },
+  "settings_factory_reset": {
+    "message": "Werkseinstellungen"
+  },
+  "settings_factory_reset_confirm": {
+    "message": "Wirklich auf Werkseinstellungen zurücksetzen? Dadurch werden alle gespeicherten Chats, API-Schlüssel und Einstellungen gelöscht."
+  },
+  "error_no_api_key": {
+    "message": "Kein API-Schlüssel festgelegt. In den Einstellungen konfigurieren."
+  },
+  "error_openai_failed": {
+    "message": "OpenAI-API-Anfrage fehlgeschlagen"
+  },
+  "error_anthropic_failed": {
+    "message": "Anthropic-API-Anfrage fehlgeschlagen"
+  },
+  "error_gemini_failed": {
+    "message": "Gemini-API-Anfrage fehlgeschlagen"
+  },
+  "error_unknown_provider": {
+    "message": "Unbekannter Anbieter"
+  },
+  "error_open_destination_tab": {
+    "message": "Ziel-Tab konnte nicht geöffnet werden."
+  },
+  "error_resume_failed": {
+    "message": "Diese Unterhaltung konnte nicht fortgesetzt werden."
+  },
+  "error_summary_failed": {
+    "message": "Zusammenfassung konnte nicht erstellt werden."
+  },
+  "error_disconnected": {
+    "message": "Verbindung zu MoveChat unterbrochen. Popup erneut öffnen und noch einmal versuchen."
+  },
+  "error_no_active_tab": {
+    "message": "Kein aktiver Browser-Tab gefunden."
+  },
+  "error_reopen_popup": {
+    "message": "MoveChat-Popup erneut öffnen und noch einmal versuchen."
+  },
+  "error_capture_failed": {
+    "message": "Erfassung fehlgeschlagen."
+  },
+  "error_storage_full": {
+    "message": "Die Unterhaltung konnte nicht gespeichert werden, da der lokale Browserspeicher voll ist."
+  },
+  "error_unsupported_page": {
+    "message": "Nicht unterstützte Seite. MoveChat erfasst Unterhaltungen auf Claude, ChatGPT, Gemini, Perplexity und DeepSeek."
+  },
+  "error_unsupported_platform": {
+    "message": "Nicht unterstützte Plattform"
+  },
+  "error_capture_timeout": {
+    "message": "Zeitüberschreitung beim Erfassen, da kein Fortschritt mehr erzielt wurde. Seite neu laden und erneut versuchen."
+  },
+  "error_invalid_payload": {
+    "message": "Die Erfassung hat ungültige Sitzungsdaten zurückgegeben."
+  },
+  "error_tab_unavailable": {
+    "message": "Der Ziel-Tab ist nicht mehr verfügbar. Es wurde nichts gespeichert – vom Unterhaltungs-Tab aus erneut versuchen."
+  },
+  "error_tab_navigated": {
+    "message": "Der Ziel-Tab hat während der Erfassung die Seite gewechselt. Es wurde nichts gespeichert – vom Unterhaltungs-Tab aus erneut versuchen."
+  },
+  "error_tab_verify_failed": {
+    "message": "Der Ziel-Tab konnte nicht überprüft werden. Es wurde nichts gespeichert. Unterhaltung neu laden und erneut versuchen."
+  },
+  "error_transfer_incomplete": {
+    "message": "Die Übertragung der Unterhaltung war unvollständig. Erneut versuchen zu speichern."
+  },
+  "error_outdated_content_script": {
+    "message": "Veraltetes MoveChat-Inhaltsskript. Seite neu laden und erneut versuchen."
+  },
+  "error_wrong_page_source": {
+    "message": "Die erfasste Unterhaltung stammt nicht von der Seite des Ziel-Tabs. Es wurde nichts gespeichert."
+  },
+  "error_unreachable_page": {
+    "message": "Seite nicht erreichbar. Tab neu laden und erneut versuchen."
+  },
+  "error_unable_to_capture": {
+    "message": "Erfassung nicht möglich. Sicherstellen, dass eine unterstützte KI-Plattform geöffnet und die Seite vollständig geladen ist."
+  },
+  "error_capture_refresh_detail": {
+    "message": "Erfassung nicht möglich. Seite neu laden, um den Chat zu erfassen. ({detail})"
+  },
+  "error_refresh_script_failed": {
+    "message": "Erfassungsskript konnte nicht aktualisiert werden. Unterhaltungs-Tab neu laden und erneut versuchen."
+  },
+  "error_connect_failed": {
+    "message": "Verbindung zur Seite fehlgeschlagen. Tab neu laden und erneut versuchen."
+  },
+  "error_page_changed_during_capture": {
+    "message": "Die Seite hat sich während der Erfassung geändert. Es wurde nichts gespeichert. Warten, bis die gewünschte Unterhaltung vollständig geladen ist, und erneut erfassen."
+  },
+  "error_chatgpt_identify_failed": {
+    "message": "Aktive ChatGPT-Unterhaltung kann nicht eindeutig erkannt werden. Overlays schließen, Chat neu laden und erneut versuchen."
+  },
+  "error_chatgpt_duplicate_turns": {
+    "message": "ChatGPT hat doppelte Abschnitte angezeigt. Chat neu laden und erneut versuchen."
+  },
+  "error_chatgpt_replaced_message": {
+    "message": "ChatGPT hat während der Erfassung eine Nachricht ersetzt. Es wurde nichts gespeichert. Nach Abschluss der Antwort erneut versuchen."
+  },
+  "error_chatgpt_message_not_loaded": {
+    "message": "ChatGPT hat Nachricht {current} von {total} nicht geladen. Es wurde nichts gespeichert. Chat-Tab geöffnet lassen und erneut versuchen."
+  },
+  "error_chatgpt_changed_message": {
+    "message": "ChatGPT hat während der Erfassung eine Nachricht geändert. Es wurde nichts gespeichert. Chat-Tab geöffnet lassen und erneut versuchen."
+  },
+  "error_chatgpt_message_not_displayed": {
+    "message": "ChatGPT hat Nachricht {current} von {total} nicht angezeigt. Es wurde nichts gespeichert."
+  },
+  "error_chatgpt_changed_conversation": {
+    "message": "ChatGPT hat während der Erfassung die Unterhaltung gewechselt. Es wurde nichts gespeichert. Chat neu laden und erneut versuchen."
+  },
+  "error_chatgpt_changed_conversations": {
+    "message": "ChatGPT hat während der Erfassung zwischen Unterhaltungen gewechselt. Es wurde nichts gespeichert. Warten, bis der Chat geladen ist, und erneut erfassen."
+  },
+  "error_chatgpt_no_messages": {
+    "message": "Keine Nachrichten gefunden. Ist eine Chat-Sitzung geöffnet?"
+  },
+  "error_chatgpt_content_changed": {
+    "message": "ChatGPT hat den Unterhaltungsinhalt während der Erfassung geändert oder ersetzt. Es wurde nichts gespeichert. Auf das Ende der Antwort warten und erneut erfassen."
+  },
+  "error_claude_no_messages": {
+    "message": "Keine Nachrichten gefunden. Einen Claude-Chat öffnen und erneut versuchen."
+  },
+  "error_gemini_no_messages": {
+    "message": "Keine Nachrichten gefunden. Ist eine aktive Gemini-Unterhaltung geöffnet?"
+  },
+  "error_perplexity_no_messages": {
+    "message": "Keine Nachrichten gefunden. Ist ein Perplexity-Thread geöffnet?"
+  },
+  "error_deepseek_no_container": {
+    "message": "DeepSeek-Unterhaltungscontainer nicht gefunden. Ist ein Chat geöffnet?"
+  },
+  "error_deepseek_no_messages": {
+    "message": "Keine Nachrichten gefunden. Ist eine aktive DeepSeek-Unterhaltung geöffnet?"
+  },
+  "progress_starting_capture": {
+    "message": "Erfassung wird gestartet..."
+  },
+  "progress_saving_library": {
+    "message": "Unterhaltung wird in der Bibliothek gespeichert…"
+  },
+  "progress_loading_chatgpt_history": {
+    "message": "Gesamte ChatGPT-Unterhaltung wird geladen…"
+  },
+  "progress_checking_attachments": {
+    "message": "Anhänge werden geprüft…"
+  },
+  "progress_loading_message_of": {
+    "message": "Nachricht {current} von {total} wird geladen..."
+  },
+  "progress_finding_messages": {
+    "message": "Nachrichten werden gesucht..."
+  },
+  "progress_finding_platform_messages": {
+    "message": "{platform}-Nachrichten werden gesucht..."
+  },
+  "progress_loading_images": {
+    "message": "Bilder werden geladen..."
+  },
+  "progress_processing_message": {
+    "message": "Nachricht {current}/{total} wird verarbeitet..."
+  },
+  "progress_processing_turn": {
+    "message": "Abschnitt {current}/{total} wird verarbeitet..."
+  },
+  "progress_finding_scroll_container": {
+    "message": "Scroll-Bereich wird gesucht..."
+  },
+  "progress_scrolling_to_top": {
+    "message": "Nach oben scrollen..."
+  },
+  "progress_scrolling_conversation": {
+    "message": "Durch Unterhaltung scrollen..."
+  },
+  "progress_found_messages_one": {
+    "message": "Bisher {count} Nachricht gefunden..."
+  },
+  "progress_found_messages_other": {
+    "message": "Bisher {count} Nachrichten gefunden..."
+  }
+}

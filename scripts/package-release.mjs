@@ -64,7 +64,7 @@ const rootSources = new Set([
   'package.json', 'package-lock.json', 'vite.config.ts', 'vitest.config.ts',
   'tsconfig.json', 'tsconfig.app.json', 'tsconfig.node.json', 'postcss.config.js',
   'tailwind.config.js', 'eslint.config.js', 'index.html', 'LICENSE', 'README.md',
-  'CHANGELOG.md', 'TESTING.md', 'RELEASING.md', 'build-firefox.js', 'create_icons.js',
+  'CHANGELOG.md', 'TESTING.md', 'RELEASING.md', 'LOCALIZATION.md', 'build-firefox.js', 'create_icons.js',
 ]);
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean).sort();
 const sourceZip = new JSZip();

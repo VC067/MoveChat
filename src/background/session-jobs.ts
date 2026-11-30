@@ -1,5 +1,8 @@
 import { captureTab } from './capture';
 import type { CaptureStatus, Session, SessionEdit } from '../shared/types';
+import { initI18n, t } from '../i18n';
+
+const i18nReady = initI18n();
 
 const popupUrl = chrome.runtime.getURL('index.html');
 const observers = new Set<chrome.runtime.Port>();
@@ -41,12 +44,13 @@ function withoutImageBytes(session: Session): Session {
 }
 
 async function saveCapture(tab: chrome.tabs.Tab): Promise<void> {
-  updateStatus({ progress: { current: 0, total: 1, step: 'Starting capture...' } });
+  updateStatus({ progress: { current: 0, total: 1, step: t('progress_starting_capture') } });
   // A quiet scrape can outlast the MV3 worker's idle timeout after the popup closes.
   const keepAlive = setInterval(() => chrome.runtime.getPlatformInfo(() => { void chrome.runtime.lastError; }), 15_000);
   try {
     const session = await captureTab(tab, progress => updateStatus({ progress }));
-    updateStatus({ progress: { current: 1, total: 1, step: 'Saving conversation to your library…' } });
+    await i18nReady;
+    updateStatus({ progress: { current: 1, total: 1, step: t('progress_saving_library') } });
     try {
       await updateSessions(sessions => [session, ...sessions]);
     } catch (error) {
@@ -57,9 +61,10 @@ async function saveCapture(tab: chrome.tabs.Tab): Promise<void> {
     }
     updateStatus({ sessionId: session.id });
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Capture failed.';
+    await i18nReady;
+    const message = error instanceof Error ? error.message : t('error_capture_failed');
     updateStatus({ error: /quota|disk (?:space|full)/i.test(message)
-      ? 'Your browser could not save this conversation because its local storage is full.'
+      ? t('error_storage_full')
       : message });
   } finally {
     clearInterval(keepAlive);

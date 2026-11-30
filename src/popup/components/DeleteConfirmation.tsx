@@ -1,5 +1,6 @@
 import React from 'react';
 import { Trash2 } from 'lucide-react';
+import { useI18n } from '../../i18n/useI18n';
 
 interface DeleteConfirmationProps {
   onConfirm: () => void;
@@ -10,6 +11,8 @@ export const DeleteConfirmation: React.FC<DeleteConfirmationProps> = ({
   onConfirm,
   onCancel,
 }) => {
+  const { t } = useI18n();
+
   return (
     <div className="modal-overlay" onClick={onCancel}>
       <div className="modal-content" onClick={e => e.stopPropagation()}>
@@ -18,10 +21,10 @@ export const DeleteConfirmation: React.FC<DeleteConfirmationProps> = ({
         </div>
 
         <h2 className="text-lg font-semibold text-foreground mb-2">
-          Delete this session?
+          {t('delete_confirm_title')}
         </h2>
         <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
-          This action cannot be undone.
+          {t('delete_confirm_desc')}
         </p>
 
         <div className="space-y-2">
@@ -29,13 +32,13 @@ export const DeleteConfirmation: React.FC<DeleteConfirmationProps> = ({
             onClick={onConfirm}
             className="w-full py-3 px-4 bg-destructive text-destructive-foreground font-semibold rounded-2xl hover:opacity-90 active:scale-[0.98] transition-all text-sm cursor-pointer"
           >
-            Delete Session
+            {t('delete_confirm_button')}
           </button>
           <button
             onClick={onCancel}
             className="w-full py-3 px-4 bg-secondary text-foreground font-medium rounded-2xl hover:bg-accent transition-colors text-sm cursor-pointer"
           >
-            Cancel
+            {t('common_cancel')}
           </button>
         </div>
       </div>

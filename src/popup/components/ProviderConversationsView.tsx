@@ -4,6 +4,7 @@ import type { Session } from '../../shared/types';
 import { generateMarkdown } from '../../shared/markdown';
 import JSZip from 'jszip';
 import PlatformLogo from './PlatformLogo';
+import { useI18n } from '../../i18n/useI18n';
 
 interface ProviderConversationsViewProps {
   provider: string;
@@ -26,6 +27,7 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
   onSelectSession,
   onDeleteSessions,
 }) => {
+  const { t, tp, intlLocale } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
@@ -49,7 +51,7 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
   };
 
   const handleBulkDelete = () => {
-    if (confirm(`Delete ${selectedIds.length} selected conversations?`)) {
+    if (confirm(tp('confirm_delete_selected', selectedIds.length))) {
       onDeleteSessions(selectedIds);
       setSelectedIds([]);
     }
@@ -91,7 +93,7 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
 
   const formatDate = (dateStr: string) => {
     const d = new Date(dateStr);
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    return d.toLocaleDateString(intlLocale, { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
   const showBulkActions = selectedIds.length > 0;
@@ -107,7 +109,7 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
               {platformLabels[provider]}
             </h2>
             <p className="text-xs text-muted-foreground">
-              {sessions.length} {sessions.length === 1 ? 'chat' : 'chats'}
+              {tp('count_chats', sessions.length)}
             </p>
           </div>
         </div>
@@ -119,7 +121,7 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
-                placeholder={`Search ${platformLabels[provider]} chats...`}
+                placeholder={t('provider_search_placeholder', { platform: platformLabels[provider] })}
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 className="w-full text-sm pl-10 pr-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10 transition-all"
@@ -128,7 +130,8 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
             <button
               onClick={toggleSelectAll}
               className="px-3 border border-border rounded-xl bg-card text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer flex items-center"
-              title="Select All"
+              title={t('common_select_all')}
+              aria-label={t('common_select_all')}
             >
               {selectedIds.length === filteredSessions.length && filteredSessions.length > 0 ? (
                 <CheckSquare className="w-4 h-4 text-foreground" />
@@ -167,7 +170,7 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
                     <div className="flex items-center gap-2 mt-1">
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
                         <MessageSquare className="w-3 h-3" />
-                        <span>{session.messageCount} messages</span>
+                        <span>{tp('count_messages', session.messageCount)}</span>
                       </div>
                       <span className="text-xs text-muted-foreground">·</span>
                       <span className="text-xs text-muted-foreground">
@@ -183,8 +186,8 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
         ) : (
           <div className="text-center py-12 text-muted-foreground text-xs">
             {searchQuery
-              ? `No matches for "${searchQuery}"`
-              : `No ${platformLabels[provider]} conversations saved yet.`
+              ? t('common_no_matches', { query: searchQuery })
+              : t('provider_empty', { platform: platformLabels[provider] })
             }
           </div>
         )}
@@ -192,24 +195,24 @@ export const ProviderConversationsView: React.FC<ProviderConversationsViewProps>
 
       {/* Bulk Actions Bar */}
       {showBulkActions && (
-        <div className="px-4 py-3 bg-background/80 backdrop-blur-md border-t border-border flex items-center justify-between select-none">
-          <span className="text-sm font-medium text-foreground">
-            {selectedIds.length} Selected
+        <div className="px-4 py-3 bg-background/80 backdrop-blur-md border-t border-border flex items-center justify-between gap-2 select-none">
+          <span className="text-sm font-medium text-foreground min-w-0 truncate">
+            {tp('bulk_selected', selectedIds.length)}
           </span>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-shrink-0">
             <button
               onClick={handleBulkExport}
               className="flex items-center gap-1.5 py-2 px-4 border border-border hover:bg-secondary rounded-xl text-sm font-medium cursor-pointer transition-colors"
             >
               <Download className="w-4 h-4" />
-              ZIP
+              {t('common_zip')}
             </button>
             <button
               onClick={handleBulkDelete}
               className="flex items-center gap-1.5 py-2 px-4 bg-destructive text-destructive-foreground hover:opacity-90 rounded-xl text-sm font-medium cursor-pointer transition-opacity"
             >
               <Trash2 className="w-4 h-4" />
-              Delete
+              {t('common_delete')}
             </button>
           </div>
         </div>

@@ -1,20 +1,50 @@
-import { defineConfig } from 'vite';
+import { build as viteBuild, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), {
-    name: 'isolated-content-script',
+    name: 'extension-scripts',
     apply: 'build',
-    generateBundle(_options, bundle) {
-      const content = bundle['content.js'];
-      if (content?.type !== 'chunk') return;
-      if (content.imports.length) this.error('The content script must remain self-contained for browser injection.');
-      // executeScript may load this file again after an extension update.
-      // Keep lexical declarations local so reinjection can replace listeners
-      // without a top-level "Identifier has already been declared" failure.
-      content.code = `(() => {\n${content.code}\n})();`;
+    async closeBundle() {
+      // Build background and content scripts separately so shared modules (like
+      // i18n) are inlined into each script instead of splitting out chunks that
+      // break content script reinjection or Firefox classic background scripts.
+      for (const [name, entry] of [
+        ['background', 'src/background/index.ts'],
+        ['content', 'src/content/index.ts'],
+      ] as const) {
+        await viteBuild({
+          configFile: false,
+          publicDir: false,
+          build: {
+            outDir: 'dist',
+            emptyOutDir: false,
+            rollupOptions: {
+              input: resolve(__dirname, entry),
+              output: {
+                entryFileNames: `${name}.js`,
+                inlineDynamicImports: true,
+              },
+            },
+          },
+          plugins: [{
+            name: `isolated-${name}-script`,
+            generateBundle(_options, bundle) {
+              const chunk = bundle[`${name}.js`];
+              if (chunk?.type !== 'chunk') return;
+              if (chunk.imports.length) {
+                this.error(`The ${name} script must remain self-contained for browser injection.`);
+              }
+              // executeScript may load content.js again after an extension update.
+              // Keep lexical declarations local so reinjection can replace listeners
+              // without a top-level "Identifier has already been declared" failure.
+              chunk.code = `(() => {\n${chunk.code}\n})();`;
+            },
+          }],
+        });
+      }
     },
   }],
   resolve: {
@@ -29,16 +59,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         popup: resolve(__dirname, 'index.html'),
-        background: resolve(__dirname, 'src/background/index.ts'),
-        content: resolve(__dirname, 'src/content/index.ts'),
       },
       output: {
-        entryFileNames: (chunkInfo) => {
-          if (chunkInfo.name === 'background' || chunkInfo.name === 'content') {
-            return '[name].js';
-          }
-          return 'assets/[name]-[hash].js';
-        },
+        entryFileNames: 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash].[ext]',
       },

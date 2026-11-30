@@ -1,5 +1,6 @@
 import type { Message, AttachedFile, Session } from '../../shared/types';
 import { elementToMarkdown } from '../dom';
+import { t } from '../../i18n';
 
 // Wait for an image element to complete loading
 function waitForImageLoad(img: HTMLImageElement, timeoutMs = 5000): Promise<void> {
@@ -98,7 +99,7 @@ async function imageToBase64(img: HTMLImageElement, log: (s:string)=>void): Prom
 export const scrapeClaude = async (
   onProgress?: (current: number, total: number, step: string) => void
 ): Promise<Omit<Session, 'id' | 'platform'>> => {
-  onProgress?.(0, 1, 'Finding Claude messages...');
+  onProgress?.(0, 1, t('progress_finding_platform_messages', { platform: 'Claude' }));
   const debugLogs: string[] = [];
   const log = (msg: string) => {
     const line = `[${new Date().toISOString()}] ${msg}`;
@@ -115,7 +116,7 @@ export const scrapeClaude = async (
   if (rawMessageBlocks.length === 0) {
     const fallbackBlocks = document.querySelectorAll('.grid.grid-cols-1');
     if (fallbackBlocks.length === 0) {
-      throw new Error('No messages found. Open a Claude chat and try again.');
+      throw new Error(t('error_claude_no_messages'));
     }
     rawMessageBlocks = fallbackBlocks;
   }
@@ -128,7 +129,7 @@ export const scrapeClaude = async (
 
   log(`Found ${rawMessageBlocks.length} raw blocks, reduced to ${uniqueBlocks.length} unique blocks`);
 
-  onProgress?.(0, uniqueBlocks.length, 'Loading images...');
+  onProgress?.(0, uniqueBlocks.length, t('progress_loading_images'));
 
   // Pre-load all images in the page before scraping
   const allPageImages = Array.from(document.querySelectorAll('img')) as HTMLImageElement[];
@@ -142,7 +143,7 @@ export const scrapeClaude = async (
 
   for (let i = 0; i < uniqueBlocks.length; i++) {
     const block = uniqueBlocks[i];
-    onProgress?.(i + 1, uniqueBlocks.length, `Processing message ${i + 1}/${uniqueBlocks.length}...`);
+    onProgress?.(i + 1, uniqueBlocks.length, t('progress_processing_message', { current: i + 1, total: uniqueBlocks.length }));
     let role: 'user' | 'assistant' = 'user';
     const isAssistant = block.classList.contains('font-claude') || 
                         block.classList.contains('font-claude-response') ||

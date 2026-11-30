@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Session, SessionEdit, Settings } from '../../shared/types';
 import { getSessions, saveSessions, getSettings, saveSettings, DEFAULT_SETTINGS } from '../../shared/storage';
+import { attachI18nStorageListener, isValidLanguagePreference, setLanguagePreference } from '../../i18n';
 
 const DEFAULT_AI_SUMMARY = {
   provider: 'openai' as const,
@@ -24,6 +25,7 @@ const migrateSettings = (raw: Partial<Settings>): Settings => {
   }
 
   return {
+    language: isValidLanguagePreference(raw.language) ? raw.language : 'auto',
     theme: raw.theme || 'light',
     autoSend: !!raw.autoSend,
     handoffTemplatePdf,
@@ -61,12 +63,14 @@ export const useStorage = () => {
     };
     const storageEvents = globalThis.chrome?.storage?.onChanged;
     storageEvents?.addListener(onStorageChange);
+    attachI18nStorageListener();
     const loadAll = async () => {
       try {
         const storedSessions = await getSessions();
         if (!sessionsChanged) setSessions(storedSessions);
         const rawSettings = await getSettings();
         const storedSettings = migrateSettings(rawSettings);
+        setLanguagePreference(storedSettings.language);
         setSettings(storedSettings);
         // Apply theme synchronously before paint
         applyThemeToDom(storedSettings.theme);
@@ -95,6 +99,7 @@ export const useStorage = () => {
 
   const updateSettings = async (newSettings: Settings) => {
     setSettings(newSettings);
+    setLanguagePreference(newSettings.language);
     applyThemeToDom(newSettings.theme);
     await saveSettings(newSettings);
   };

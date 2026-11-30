@@ -1,5 +1,6 @@
 import type { Message, AttachedFile, Session } from '../../shared/types';
 import { elementToMarkdown } from '../dom';
+import { t } from '../../i18n';
 
 // Wait for an image element to complete loading
 function waitForImageLoad(img: HTMLImageElement, timeoutMs = 5000): Promise<void> {
@@ -102,7 +103,7 @@ async function imageToBase64(img: HTMLImageElement): Promise<string> {
 export const scrapePerplexity = async (
   onProgress?: (current: number, total: number, step: string) => void
 ): Promise<Omit<Session, 'id' | 'platform'>> => {
-  onProgress?.(0, 1, 'Finding Perplexity messages...');
+  onProgress?.(0, 1, t('progress_finding_platform_messages', { platform: 'Perplexity' }));
   const messages: Message[] = [];
   let imageCount = 0;
   const fileCount = 0;
@@ -123,12 +124,12 @@ export const scrapePerplexity = async (
       'div[class*="UserPrompt"], div[class*="Answer"], div[class*="query"], div[class*="response"], div.prose, div.font-display'
     );
     if (rawBlocks.length === 0) {
-      throw new Error('No messages found. Are you in a Perplexity thread?');
+      throw new Error(t('error_perplexity_no_messages'));
     }
 
     for (let i = 0; i < rawBlocks.length; i++) {
       const block = rawBlocks[i];
-      onProgress?.(i + 1, rawBlocks.length, `Processing message ${i + 1}/${rawBlocks.length}...`);
+      onProgress?.(i + 1, rawBlocks.length, t('progress_processing_message', { current: i + 1, total: rawBlocks.length }));
       const text = elementToMarkdown(block);
       if (!text.trim()) continue;
 
@@ -195,7 +196,7 @@ export const scrapePerplexity = async (
     const pairCount = Math.max(userQuerySpans.length, answerContainers.length);
 
     for (let i = 0; i < pairCount; i++) {
-      onProgress?.(i + 1, pairCount, `Processing turn ${i + 1}/${pairCount}...`);
+      onProgress?.(i + 1, pairCount, t('progress_processing_turn', { current: i + 1, total: pairCount }));
       // User message
       if (i < userQuerySpans.length) {
         const userEl = userQuerySpans[i];

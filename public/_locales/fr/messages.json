@@ -1,0 +1,490 @@
+{
+  "extName": {
+    "message": "MoveChat – Exporter et transférer vos chats IA",
+    "description": "Extension name shown in the Chrome Web Store and browser."
+  },
+  "extDescription": {
+    "message": "Enregistrez vos conversations IA en un clic, reprenez-les sur une autre plateforme ou exportez-les en Markdown, PDF, JSON ou ZIP.",
+    "description": "Extension description shown in the browser extension manager and manifest."
+  },
+  "app_loading": {
+    "message": "Chargement..."
+  },
+  "common_cancel": {
+    "message": "Annuler"
+  },
+  "common_delete": {
+    "message": "Supprimer"
+  },
+  "common_zip": {
+    "message": "ZIP"
+  },
+  "common_select_all": {
+    "message": "Tout sélectionner"
+  },
+  "common_deselect_all": {
+    "message": "Tout désélectionner"
+  },
+  "common_copied": {
+    "message": "Copié\u00a0!"
+  },
+  "common_no_matches": {
+    "message": "Aucun résultat pour «\u00a0{query}\u00a0»"
+  },
+  "bulk_selected_one": {
+    "message": "{count} sélectionnée"
+  },
+  "bulk_selected_other": {
+    "message": "{count} sélectionnées"
+  },
+  "confirm_delete_selected_one": {
+    "message": "Supprimer {count} conversation sélectionnée\u00a0?"
+  },
+  "confirm_delete_selected_other": {
+    "message": "Supprimer {count} conversations sélectionnées\u00a0?"
+  },
+  "count_messages_one": {
+    "message": "{count} message"
+  },
+  "count_messages_other": {
+    "message": "{count} messages"
+  },
+  "count_images_one": {
+    "message": "{count} image"
+  },
+  "count_images_other": {
+    "message": "{count} images"
+  },
+  "count_files_one": {
+    "message": "{count} fichier"
+  },
+  "count_files_other": {
+    "message": "{count} fichiers"
+  },
+  "count_chats_one": {
+    "message": "{count} chat"
+  },
+  "count_chats_other": {
+    "message": "{count} chats"
+  },
+  "count_conversations_one": {
+    "message": "{count} conversation"
+  },
+  "count_conversations_other": {
+    "message": "{count} conversations"
+  },
+  "missing_images_warning_one": {
+    "message": "{count} image n’a pas pu être enregistrée."
+  },
+  "missing_images_warning_other": {
+    "message": "{count} images n’ont pas pu être enregistrées."
+  },
+  "header_back": {
+    "message": "Retour"
+  },
+  "header_star_tooltip": {
+    "message": "Mettre une étoile à MoveChat sur GitHub"
+  },
+  "header_star_github": {
+    "message": "Étoile sur GitHub"
+  },
+  "header_settings": {
+    "message": "Paramètres"
+  },
+  "header_close": {
+    "message": "Fermer"
+  },
+  "library_platform_session": {
+    "message": "Session {platform}"
+  },
+  "library_capture_description": {
+    "message": "Enregistrez cette conversation pour l’exporter, la transférer ou la poursuivre."
+  },
+  "library_saving": {
+    "message": "Enregistrement..."
+  },
+  "library_save_conversation": {
+    "message": "Enregistrer la conversation"
+  },
+  "library_open_supported_platform": {
+    "message": "Ouvrez Claude, ChatGPT, Gemini, DeepSeek ou Perplexity pour capturer une conversation active."
+  },
+  "library_just_captured": {
+    "message": "Capturée à l’instant"
+  },
+  "library_search_placeholder": {
+    "message": "Rechercher dans vos chats..."
+  },
+  "library_providers": {
+    "message": "Fournisseurs"
+  },
+  "library_recent": {
+    "message": "Récentes"
+  },
+  "library_view_all": {
+    "message": "Tout voir"
+  },
+  "library_empty_title": {
+    "message": "Aucune session enregistrée"
+  },
+  "library_empty_subtitle": {
+    "message": "Capturez des conversations pour commencer à créer votre bibliothèque."
+  },
+  "library_footer_local_key": {
+    "message": "Votre clé API est stockée localement"
+  },
+  "provider_search_placeholder": {
+    "message": "Rechercher dans les chats {platform}..."
+  },
+  "provider_empty": {
+    "message": "Aucune conversation {platform} enregistrée pour le moment."
+  },
+  "all_sessions_title": {
+    "message": "Toutes les conversations"
+  },
+  "all_sessions_search_placeholder": {
+    "message": "Rechercher des conversations..."
+  },
+  "all_sessions_date": {
+    "message": "Date"
+  },
+  "date_filter_all": {
+    "message": "Tout"
+  },
+  "date_filter_today": {
+    "message": "Aujourd’hui"
+  },
+  "date_filter_week": {
+    "message": "Cette semaine"
+  },
+  "date_filter_month": {
+    "message": "Ce mois-ci"
+  },
+  "date_filter_year": {
+    "message": "Cette année"
+  },
+  "all_sessions_no_matches": {
+    "message": "Aucune conversation ne correspond à vos filtres."
+  },
+  "detail_edit_title_tooltip": {
+    "message": "Modifier le titre"
+  },
+  "detail_edit": {
+    "message": "Modifier"
+  },
+  "detail_captured_page": {
+    "message": "Page capturée\u00a0: {url}"
+  },
+  "detail_older_capture_no_source": {
+    "message": "Ancienne capture — la page source n’a pas été enregistrée."
+  },
+  "detail_resuming_chat": {
+    "message": "Reprise du chat..."
+  },
+  "detail_resume_in_new_chat": {
+    "message": "Reprendre dans un nouveau chat"
+  },
+  "detail_ai_summary_title": {
+    "message": "Générer un résumé IA"
+  },
+  "detail_ai_summary_desc": {
+    "message": "Créez un résumé prêt à être transmis au prochain agent ou chat IA."
+  },
+  "detail_generating": {
+    "message": "Génération..."
+  },
+  "detail_generate_summary": {
+    "message": "Générer un résumé"
+  },
+  "detail_copy_summary": {
+    "message": "Copier le résumé"
+  },
+  "detail_export": {
+    "message": "Exporter"
+  },
+  "detail_export_md": {
+    "message": "Markdown (.md)"
+  },
+  "detail_export_pdf": {
+    "message": "Document PDF"
+  },
+  "detail_export_json": {
+    "message": "JSON (.json)"
+  },
+  "detail_export_zip": {
+    "message": "ZIP complet (.zip)"
+  },
+  "detail_copied_history": {
+    "message": "Historique copié\u00a0!"
+  },
+  "detail_copy_history": {
+    "message": "Copier l’historique"
+  },
+  "detail_delete_session": {
+    "message": "Supprimer cette session"
+  },
+  "delete_confirm_title": {
+    "message": "Supprimer cette session\u00a0?"
+  },
+  "delete_confirm_desc": {
+    "message": "Cette action est irréversible."
+  },
+  "delete_confirm_button": {
+    "message": "Supprimer la session"
+  },
+  "settings_general": {
+    "message": "Général"
+  },
+  "settings_language": {
+    "message": "Langue"
+  },
+  "settings_language_auto": {
+    "message": "Automatique"
+  },
+  "settings_theme": {
+    "message": "Thème"
+  },
+  "settings_theme_light": {
+    "message": "Clair"
+  },
+  "settings_theme_dark": {
+    "message": "Sombre"
+  },
+  "settings_theme_system": {
+    "message": "Système"
+  },
+  "settings_auto_send": {
+    "message": "Envoi automatique après reprise"
+  },
+  "settings_auto_send_desc": {
+    "message": "Envoyer automatiquement après l’importation."
+  },
+  "settings_auto_send_aria": {
+    "message": "Activer ou désactiver l’envoi automatique"
+  },
+  "settings_ai_summary": {
+    "message": "Résumé IA"
+  },
+  "settings_ai_summary_desc": {
+    "message": "Configurez le fournisseur d’IA utilisé pour générer des résumés de vos conversations prêts à être transmis."
+  },
+  "settings_provider": {
+    "message": "Fournisseur"
+  },
+  "settings_api_key": {
+    "message": "Clé API"
+  },
+  "settings_api_key_placeholder": {
+    "message": "Collez la clé ici..."
+  },
+  "settings_api_key_toggle_aria": {
+    "message": "Afficher ou masquer la clé API"
+  },
+  "settings_model_name": {
+    "message": "Nom du modèle"
+  },
+  "settings_summary_template": {
+    "message": "Modèle de prompt de résumé"
+  },
+  "settings_summary_template_desc": {
+    "message": "Ce prompt est envoyé à l’IA avec la conversation pour générer le résumé."
+  },
+  "settings_handoff_templates": {
+    "message": "Modèles de transfert"
+  },
+  "settings_md_prompt": {
+    "message": "Prompt d’export Markdown"
+  },
+  "settings_pdf_prompt": {
+    "message": "Prompt d’export PDF"
+  },
+  "settings_saved": {
+    "message": "Enregistré\u00a0!"
+  },
+  "settings_save": {
+    "message": "Enregistrer les paramètres"
+  },
+  "settings_factory_reset": {
+    "message": "Réinitialisation d’usine"
+  },
+  "settings_factory_reset_confirm": {
+    "message": "Voulez-vous vraiment effectuer une réinitialisation d’usine\u00a0? Tous les chats enregistrés, les clés API et les paramètres seront supprimés."
+  },
+  "error_no_api_key": {
+    "message": "Aucune clé API définie. Configurez-la dans les Paramètres."
+  },
+  "error_openai_failed": {
+    "message": "La requête à l’API OpenAI a échoué"
+  },
+  "error_anthropic_failed": {
+    "message": "La requête à l’API Anthropic a échoué"
+  },
+  "error_gemini_failed": {
+    "message": "La requête à l’API Gemini a échoué"
+  },
+  "error_unknown_provider": {
+    "message": "Fournisseur inconnu"
+  },
+  "error_open_destination_tab": {
+    "message": "Impossible d’ouvrir l’onglet de destination."
+  },
+  "error_resume_failed": {
+    "message": "Impossible de reprendre cette conversation."
+  },
+  "error_summary_failed": {
+    "message": "Échec de la génération du résumé."
+  },
+  "error_disconnected": {
+    "message": "MoveChat a été déconnecté. Rouvrez la fenêtre contextuelle et réessayez."
+  },
+  "error_no_active_tab": {
+    "message": "Aucun onglet actif trouvé dans le navigateur."
+  },
+  "error_reopen_popup": {
+    "message": "Rouvrez la fenêtre contextuelle MoveChat et réessayez."
+  },
+  "error_capture_failed": {
+    "message": "Échec de la capture."
+  },
+  "error_storage_full": {
+    "message": "Votre navigateur n’a pas pu enregistrer cette conversation car son stockage local est plein."
+  },
+  "error_unsupported_page": {
+    "message": "Page non prise en charge. MoveChat capture les conversations sur Claude, ChatGPT, Gemini, Perplexity et DeepSeek."
+  },
+  "error_unsupported_platform": {
+    "message": "Plateforme non prise en charge"
+  },
+  "error_capture_timeout": {
+    "message": "La capture a expiré faute de progression. Veuillez actualiser la page et réessayer."
+  },
+  "error_invalid_payload": {
+    "message": "La capture a renvoyé des données de session invalides."
+  },
+  "error_tab_unavailable": {
+    "message": "L’onglet cible n’est plus disponible. Rien n’a été enregistré — réessayez depuis l’onglet de la conversation."
+  },
+  "error_tab_navigated": {
+    "message": "L’onglet cible a changé de page pendant la capture. Rien n’a été enregistré — réessayez depuis l’onglet de la conversation."
+  },
+  "error_tab_verify_failed": {
+    "message": "Impossible de vérifier l’onglet cible. Rien n’a été enregistré. Veuillez actualiser la conversation et réessayer."
+  },
+  "error_transfer_incomplete": {
+    "message": "Le transfert de la conversation était incomplet. Veuillez réessayer de l’enregistrer."
+  },
+  "error_outdated_content_script": {
+    "message": "Script de contenu MoveChat obsolète. Veuillez actualiser la page et réessayer."
+  },
+  "error_wrong_page_source": {
+    "message": "La conversation capturée provient d’une autre page que celle de l’onglet cible. Rien n’a été enregistré."
+  },
+  "error_unreachable_page": {
+    "message": "Impossible d’accéder à la page. Veuillez actualiser l’onglet et réessayer."
+  },
+  "error_unable_to_capture": {
+    "message": "Capture impossible. Vérifiez que vous êtes sur une plateforme d’IA prise en charge et que la page est entièrement chargée."
+  },
+  "error_capture_refresh_detail": {
+    "message": "Capture impossible. Veuillez actualiser cette page pour capturer le chat. ({detail})"
+  },
+  "error_refresh_script_failed": {
+    "message": "Impossible d’actualiser le script de capture. Veuillez actualiser l’onglet de la conversation et réessayer."
+  },
+  "error_connect_failed": {
+    "message": "Impossible de se connecter à la page. Veuillez actualiser l’onglet et réessayer."
+  },
+  "error_page_changed_during_capture": {
+    "message": "La page a changé pendant la capture. Rien n’a été enregistré. Attendez que la conversation souhaitée finisse de charger, puis capturez à nouveau."
+  },
+  "error_chatgpt_identify_failed": {
+    "message": "Impossible d’identifier de manière fiable la conversation ChatGPT active. Fermez les fenêtres superposées, actualisez le chat et réessayez."
+  },
+  "error_chatgpt_duplicate_turns": {
+    "message": "ChatGPT a affiché des échanges en double. Actualisez le chat et réessayez."
+  },
+  "error_chatgpt_replaced_message": {
+    "message": "ChatGPT a remplacé un message pendant la capture. Rien n’a été enregistré. Réessayez une fois la réponse terminée."
+  },
+  "error_chatgpt_message_not_loaded": {
+    "message": "ChatGPT n’a pas chargé le message {current} sur {total}. Rien n’a été enregistré. Laissez l’onglet du chat ouvert et réessayez."
+  },
+  "error_chatgpt_changed_message": {
+    "message": "ChatGPT a modifié un message pendant la capture. Rien n’a été enregistré. Laissez l’onglet du chat ouvert et réessayez."
+  },
+  "error_chatgpt_message_not_displayed": {
+    "message": "ChatGPT n’a pas affiché le message {current} sur {total}. Rien n’a été enregistré."
+  },
+  "error_chatgpt_changed_conversation": {
+    "message": "ChatGPT a changé la conversation pendant la capture. Rien n’a été enregistré. Actualisez le chat et réessayez."
+  },
+  "error_chatgpt_changed_conversations": {
+    "message": "ChatGPT a changé de conversation pendant la capture. Rien n’a été enregistré. Attendez le chargement du chat, puis capturez à nouveau."
+  },
+  "error_chatgpt_no_messages": {
+    "message": "Aucun message trouvé. Êtes-vous dans une session de chat\u00a0?"
+  },
+  "error_chatgpt_content_changed": {
+    "message": "ChatGPT a modifié ou remplacé le contenu de la conversation pendant la capture. Rien n’a été enregistré. Attendez la fin de la réponse, puis capturez à nouveau."
+  },
+  "error_claude_no_messages": {
+    "message": "Aucun message trouvé. Ouvrez un chat Claude et réessayez."
+  },
+  "error_gemini_no_messages": {
+    "message": "Aucun message trouvé. Êtes-vous dans une conversation Gemini active\u00a0?"
+  },
+  "error_perplexity_no_messages": {
+    "message": "Aucun message trouvé. Êtes-vous dans un fil Perplexity\u00a0?"
+  },
+  "error_deepseek_no_container": {
+    "message": "Impossible de trouver le conteneur de conversation DeepSeek. Êtes-vous dans un chat\u00a0?"
+  },
+  "error_deepseek_no_messages": {
+    "message": "Aucun message trouvé. Êtes-vous dans une conversation DeepSeek active\u00a0?"
+  },
+  "progress_starting_capture": {
+    "message": "Démarrage de la capture..."
+  },
+  "progress_saving_library": {
+    "message": "Enregistrement de la conversation dans votre bibliothèque…"
+  },
+  "progress_loading_chatgpt_history": {
+    "message": "Chargement de la conversation ChatGPT complète…"
+  },
+  "progress_checking_attachments": {
+    "message": "Vérification des pièces jointes…"
+  },
+  "progress_loading_message_of": {
+    "message": "Chargement du message {current} sur {total}..."
+  },
+  "progress_finding_messages": {
+    "message": "Recherche des messages..."
+  },
+  "progress_finding_platform_messages": {
+    "message": "Recherche des messages {platform}..."
+  },
+  "progress_loading_images": {
+    "message": "Chargement des images..."
+  },
+  "progress_processing_message": {
+    "message": "Traitement du message {current}/{total}..."
+  },
+  "progress_processing_turn": {
+    "message": "Traitement de l’échange {current}/{total}..."
+  },
+  "progress_finding_scroll_container": {
+    "message": "Recherche du conteneur de défilement..."
+  },
+  "progress_scrolling_to_top": {
+    "message": "Défilement vers le haut..."
+  },
+  "progress_scrolling_conversation": {
+    "message": "Défilement de la conversation..."
+  },
+  "progress_found_messages_one": {
+    "message": "{count} message trouvé jusqu’ici..."
+  },
+  "progress_found_messages_other": {
+    "message": "{count} messages trouvés jusqu’ici..."
+  }
+}

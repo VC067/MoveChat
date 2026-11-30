@@ -152,7 +152,7 @@ npm run build:release
 npm run lint
 ```
 
-See [RELEASING.md](RELEASING.md) for reproducible packages and store-update instructions. Store versions are published separately from GitHub releases.
+See [RELEASING.md](RELEASING.md) for reproducible packages and store-update instructions. Store versions are published separately from GitHub releases. See [LOCALIZATION.md](LOCALIZATION.md) for adding or improving translations.
 
 ---
 

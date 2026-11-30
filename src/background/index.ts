@@ -1,5 +1,8 @@
 import './session-jobs';
 import type { PendingHandoff, Session } from '../shared/types';
+import { initI18n, t } from '../i18n';
+
+void initI18n();
 
 const resumeUrls: Record<Session['platform'], string> = {
   chatgpt: 'https://chatgpt.com/',
@@ -32,7 +35,7 @@ async function openHandoff(pending: PendingHandoff, temporary: boolean): Promise
   const url = new URL(resumeUrls[pending.targetPlatform]);
   if (temporary && pending.targetPlatform === 'chatgpt') url.searchParams.set('temporary-chat', 'true');
   const { id } = await chrome.tabs.create({ url: 'about:blank' });
-  if (id === undefined) throw new Error('Unable to open the destination tab.');
+  if (id === undefined) throw new Error(t('error_open_destination_tab'));
 
   const key = handoffKey(id);
   const record: HandoffRecord = { pending, expires: Date.now() + handoffLifetimeMs };

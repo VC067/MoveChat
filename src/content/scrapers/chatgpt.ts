@@ -1,6 +1,7 @@
 import type { Message, AttachedFile, Session } from '../../shared/types';
 import { elementToMarkdown } from '../dom';
 import { readChatGPTHistory } from './chatgpt-history';
+import { t } from '../../i18n';
 
 // Wait for an image element to complete loading
 function waitForImageLoad(img: HTMLImageElement, timeoutMs = 5000): Promise<void> {
@@ -166,7 +167,7 @@ const conversationRoot = (): Element => {
   let roots = containingComposer.length ? containingComposer : visible;
   roots = roots.filter(root => !roots.some(other => other !== root && root.contains(other)));
   if (roots.length === 1) return roots[0];
-  throw new Error('Cannot identify the active ChatGPT conversation safely. Close overlays, refresh the chat, and try again.');
+  throw new Error(t('error_chatgpt_identify_failed'));
 };
 
 const getUnitKeyRole = (el: Element): string | null => {
@@ -492,7 +493,7 @@ async function readVirtualizedTurns(
   const initialUrl = location.href.split('#')[0];
   const initialTitle = document.title;
   const turnIds = shells.map(shell => shell.getAttribute('data-turn-id'));
-  if (new Set(turnIds).size !== shells.length) throw new Error('ChatGPT displayed duplicate turns. Refresh the chat and try again.');
+  if (new Set(turnIds).size !== shells.length) throw new Error(t('error_chatgpt_duplicate_turns'));
   const scroller = shells[0].closest<HTMLElement>('[data-scroll-root], .thread-scroll-container') ?? document.scrollingElement;
   const initialScroll = scroller?.scrollTop ?? 0;
   const saved: Message[] = [];
@@ -504,10 +505,10 @@ async function readVirtualizedTurns(
       const verifyTurn = () => {
         assertSameConversation();
         if (!root.contains(shell) || !isConversationNode(shell) || shell.getAttribute('data-turn-id') !== turnIds[i]) {
-          throw new Error('ChatGPT replaced a message during capture. Nothing was saved. Try again after the reply finishes.');
+          throw new Error(t('error_chatgpt_replaced_message'));
         }
       };
-      onProgress?.(i, shells.length, `Loading message ${i + 1} of ${shells.length}...`);
+      onProgress?.(i, shells.length, t('progress_loading_message_of', { current: i + 1, total: shells.length }));
       verifyTurn();
       let candidates = mountedTurnCandidates(shell);
       if (!candidates.length) {
@@ -520,7 +521,7 @@ async function readVirtualizedTurns(
         }
       }
       if (!candidates.length) {
-        throw new Error(`ChatGPT did not load message ${i + 1} of ${shells.length}. Nothing was saved. Keep the chat tab open and try again.`);
+        throw new Error(t('error_chatgpt_message_not_loaded', { current: i + 1, total: shells.length }));
       }
 
       let changed = false;
@@ -535,20 +536,20 @@ async function readVirtualizedTurns(
           const message = await readMessage(candidate, candidates, imageCapture);
           verifyTurn();
           if (changed || observer.takeRecords().length) {
-            throw new Error('ChatGPT changed a message during capture. Nothing was saved. Keep the chat tab open and try again.');
+            throw new Error(t('error_chatgpt_changed_message'));
           }
           if (message) saved.push(message);
         }
       } finally {
         observer.disconnect();
       }
-      if (savedBeforeTurn === saved.length) throw new Error(`ChatGPT did not display message ${i + 1} of ${shells.length}. Nothing was saved.`);
+      if (savedBeforeTurn === saved.length) throw new Error(t('error_chatgpt_message_not_displayed', { current: i + 1, total: shells.length }));
     }
     const currentShells = getTurnShells(root);
     if (currentShells.length !== shells.length || currentShells.some((shell, i) =>
       shell !== shells[i] || shell.getAttribute('data-turn-id') !== turnIds[i]
     )) {
-      throw new Error('ChatGPT changed the conversation during capture. Nothing was saved. Refresh the chat and try again.');
+      throw new Error(t('error_chatgpt_changed_conversation'));
     }
     return saved;
   } finally {
@@ -577,14 +578,14 @@ function buildSession(sourceTitle: string, messages: Message[], missingImageCoun
 export const scrapeChatGPT = async (
   onProgress?: ReportProgress
 ): Promise<Omit<Session, 'id' | 'platform'>> => {
-  onProgress?.(0, 1, 'Finding messages...');
+  onProgress?.(0, 1, t('progress_finding_messages'));
 
   const sourceUrl = window.location.href;
   const sourceTitle = document.title;
   const root = conversationRoot();
   const assertSameConversation = () => {
     if (window.location.href.split('#')[0] !== sourceUrl.split('#')[0] || document.title !== sourceTitle || !root.isConnected || !isRendered(root)) {
-      throw new Error('ChatGPT changed conversations during capture. Nothing was saved. Wait for the chat to load, then capture again.');
+      throw new Error(t('error_chatgpt_changed_conversations'));
     }
   };
   const mounted = collectCandidates(root);
@@ -611,7 +612,7 @@ export const scrapeChatGPT = async (
 
   const candidates = collectCandidates(root);
   if (candidates.length === 0) {
-    throw new Error('No messages found. Are you in a chat session?');
+    throw new Error(t('error_chatgpt_no_messages'));
   }
 
   let contentChanged = false;
@@ -625,12 +626,12 @@ export const scrapeChatGPT = async (
     if (contentChanged || observer.takeRecords().length || (current ? [current] : candidates).some(candidate =>
       !candidate.el.isConnected || !root.contains(candidate.el) || !isConversationNode(candidate.el)
     )) {
-      throw new Error('ChatGPT changed or replaced the conversation content during capture. Nothing was saved. Wait for the reply to finish, then capture again.');
+      throw new Error(t('error_chatgpt_content_changed'));
     }
   };
 
   try {
-    onProgress?.(0, candidates.length, 'Loading images...');
+    onProgress?.(0, candidates.length, t('progress_loading_images'));
 
     // Pre-load only rendered images from this conversation, not cached chats.
     const allPageImages = Array.from(root.querySelectorAll<HTMLImageElement>('img')).filter(isRendered);
@@ -642,13 +643,13 @@ export const scrapeChatGPT = async (
     for (let i = 0; i < candidates.length; i++) {
       const candidate = candidates[i];
       assertCurrentCandidates(candidate);
-      onProgress?.(i + 1, candidates.length, `Processing message ${i + 1}/${candidates.length}...`);
+      onProgress?.(i + 1, candidates.length, t('progress_processing_message', { current: i + 1, total: candidates.length }));
 
       const message = await readMessage(candidate, candidates, imageCapture);
       if (message) messages.push(message);
     }
 
-    if (messages.length === 0) throw new Error('No messages found. Are you in a chat session?');
+    if (messages.length === 0) throw new Error(t('error_chatgpt_no_messages'));
     assertCurrentCandidates();
     return buildSession(sourceTitle, messages, imageCapture.missing);
   } finally {

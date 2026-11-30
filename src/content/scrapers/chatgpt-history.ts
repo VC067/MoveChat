@@ -1,4 +1,5 @@
 import type { AttachedFile, Message } from '../../shared/types';
+import { t } from '../../i18n';
 
 const origin = 'https://chatgpt.com';
 type Progress = (current: number, total: number, step: string) => void;
@@ -189,7 +190,7 @@ export async function readChatGPTHistory(
     token = await authorization;
     return token ? request(path, accept) : response;
   };
-  onProgress?.(0, 1, 'Loading the full ChatGPT conversation…');
+  onProgress?.(0, 1, t('progress_loading_chatgpt_history'));
   let turns: Turn[] | null;
   try {
     const response = await apiFetch(base);
@@ -213,14 +214,14 @@ export async function readChatGPTHistory(
   const pending = [...attachments.values()];
   const downloads = new Map<string, AttachedFile | null>();
   let processed = 0;
-  if (pending.length) onProgress?.(0, pending.length, 'Checking attachments…');
+  if (pending.length) onProgress?.(0, pending.length, t('progress_checking_attachments'));
   // Use a small batch to cut per-file wait time without flooding ChatGPT.
   for (let start = 0; start < pending.length; start += 4) {
     assertSameConversation();
     await Promise.all(pending.slice(start, start + 4).map(async image => {
       downloads.set(image.id, await getImage(base, image, apiFetch));
       processed++;
-      onProgress?.(processed, pending.length, 'Checking attachments…');
+      onProgress?.(processed, pending.length, t('progress_checking_attachments'));
     }));
   }
   const filenames = new Set<string>();
