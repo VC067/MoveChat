@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.1
+
+### Fixed
+
+- Stop listing Gemini source/citation chips and empty placeholder `"File"` labels as message attachments. Keep only real uploaded files and blob/data downloads. (#9)
+
 ## v1.3.0
 
 - Localize the popup, background messages, content-script notices, and manifest description in English (`en`), Russian (`ru`), Simplified Chinese (`zh_CN`), German (`de`), Brazilian Portuguese (`pt_BR`), Spanish (`es`), French (`fr`), and Japanese (`ja`). Chrome also gets a localized extension name.

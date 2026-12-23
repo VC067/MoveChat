@@ -129,6 +129,79 @@ async function imageToBase64(img: HTMLImageElement): Promise<string> {
   });
 }
 
+const UPLOADED_FILE_EXTENSIONS = new Set([
+  'pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'csv', 'txt', 'md', 'markdown', 'rtf',
+  'odt', 'ods', 'odp', 'pages', 'numbers', 'key', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg',
+  'heic', 'bmp', 'tif', 'tiff', 'mp3', 'mp4', 'wav', 'mov', 'webm', 'zip', 'rar', '7z', 'gz',
+  'tar', 'json', 'xml', 'html', 'htm', 'css', 'js', 'ts', 'py', 'java', 'c', 'cpp', 'go', 'rs',
+  'rb', 'sh', 'yml', 'yaml', 'log', 'epub',
+]);
+
+const SOURCE_CONTAINER_TAGS = new Set([
+  'sources-list',
+  'sources-carousel',
+  'source-inline-chips',
+  'source-footnote',
+  'citation-chip',
+]);
+const SOURCE_TOKEN_PATTERN = /(?:^|[-_\s])(sources?|citations?)(?:$|[-_\s])/i;
+
+function hasUploadedFileExtension(name: string): boolean {
+  const extension = name.match(/\.([a-z0-9]{1,8})$/i)?.[1].toLowerCase();
+  return !!extension && UPLOADED_FILE_EXTENSIONS.has(extension);
+}
+
+function isSourceOrCitation(pill: Element): boolean {
+  let node: Element | null = pill;
+  while (node && node !== document.body) {
+    if (SOURCE_CONTAINER_TAGS.has(node.tagName.toLowerCase())) return true;
+    const className = typeof node.className === 'string' ? node.className : '';
+    const testId = node.getAttribute('data-test-id') || node.getAttribute('data-testid') || '';
+    if (SOURCE_TOKEN_PATTERN.test(className) || SOURCE_TOKEN_PATTERN.test(testId)) return true;
+    node = node.parentElement;
+  }
+  return false;
+}
+
+function isExternalWebLink(pill: Element): boolean {
+  const anchors: HTMLAnchorElement[] = pill instanceof HTMLAnchorElement
+    ? [pill]
+    : Array.from(pill.querySelectorAll('a[href]'));
+  if (anchors.length === 0) return false;
+  return anchors.every((anchor) => {
+    if (anchor.hasAttribute('download')) return false;
+    const href = (anchor.getAttribute('href') || '').trim();
+    return /^https?:\/\//i.test(href);
+  });
+}
+
+// Gemini source chips use the same classes as uploads, but their labels are site names
+// or external web links. Keep a chip only when it names a real uploaded file or points
+// at a blob/data download.
+function uploadedFileName(pill: Element): string | null {
+  if (isSourceOrCitation(pill)) return null;
+
+  const link = pill instanceof HTMLAnchorElement
+    ? pill
+    : pill.querySelector('a[download], a[href^="blob:"], a[href^="data:"]');
+  const downloadName = link?.getAttribute('download')?.trim();
+  if (downloadName && hasUploadedFileExtension(downloadName)) return downloadName;
+
+  const href = link?.getAttribute('href') || '';
+  if (href.startsWith('blob:') || href.startsWith('data:')) {
+    const fromUrl = decodeURIComponent(href.split('/').pop()?.split('?')[0] || '');
+    if (hasUploadedFileExtension(fromUrl)) return fromUrl;
+  }
+
+  if (isExternalWebLink(pill)) return null;
+
+  const label = (pill.getAttribute('aria-label') || pill.textContent || '').replace(/\s+/g, ' ').trim();
+  if (!label || label.length > 180 || pill.querySelector('p, pre, user-query, model-response')) return null;
+  if (hasUploadedFileExtension(label)) return label;
+  const token = label.split(' ').at(-1) || '';
+  return hasUploadedFileExtension(token) ? token : null;
+}
+
 export const scrapeGemini = async (
   onProgress?: (current: number, total: number, step: string) => void
 ): Promise<Omit<Session, 'id' | 'platform'>> => {
@@ -288,13 +361,16 @@ export const scrapeGemini = async (
       }
     }
 
-    const filePills = messageContainer.querySelectorAll('[class*="attachment"], [class*="chip"], [class*="file"]');
-    for (const pill of Array.from(filePills)) {
-      const fileName = pill.textContent || 'File';
-      const cleaned = fileName.trim();
-      if (cleaned && !files.some(f => f.name === cleaned)) {
+    const filePills = Array.from(messageContainer.querySelectorAll('[class*="attachment"], [class*="chip"], [class*="file"]'));
+    const pillNames = filePills.map(pill => ({ pill, name: uploadedFileName(pill) }));
+    for (const { pill, name } of pillNames) {
+      if (!name) continue;
+      // Skip outer wrappers when a matching descendant pill already names an uploaded file.
+      const hasMatchedChild = pillNames.some(other => other.pill !== pill && other.name !== null && pill.contains(other.pill));
+      if (hasMatchedChild) continue;
+      if (!files.some(f => f.name === name)) {
         files.push({
-          name: cleaned,
+          name,
           type: 'application/octet-stream'
         });
         fileCount++;
